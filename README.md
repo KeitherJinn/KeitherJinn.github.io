@@ -1,0 +1,20 @@
+# Daoming Wang · Game Programming & Software Engineering
+
+双语作品集：[打开网站](https://keitherjinn.github.io/) · [技术博客](https://keitherjinn.github.io/#notes)
+
+本仓库中的静态文件由 GitHub Pages 直接提供，无需构建。浏览器首选中文时显示中文，其余语言默认英文，访客可以切换语言。
+
+## 更新内容
+
+- **作品、博客、个人经历和双语文案**：编辑 `content.js`。在 `projects` 或 `notes` 中复制同类条目，为新条目设置唯一的 `id`，填写英、中两个版本。已分享的条目应沿用原 `id`，以保留直达链接。
+- **实机截图**：图片放在 `media/`，在对应项目里填写文件名。同名替换会更新原图。
+- **版式、交互和页面结构**：分别在 `style.css`、`app.js` 和 `index.html`。
+- **实机视频地址**：更换合集时，在整个仓库搜索旧视频 ID，同时更新首页和项目详情的链接。
+
+## 预览和发布
+
+小改动可直接在 GitHub 网页中打开文件、点击铅笔图标编辑，把改动提交或合并到 `main`。也可以从另一台电脑克隆本仓库，在本地编辑。
+
+从含 `index.html` 的仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，用浏览器打开 http://127.0.0.1:8000/ 预览。确认后，用 GitHub Desktop 提交改动并点击 **Push origin**，或通过 Git 提交并推送到 `main`。
+
+GitHub Pages 从 **main / (root)** 自动部署。可以在仓库的 **Actions** 查看部署进度，在 **Settings → Pages** 查看当前网址。日后请更新本仓库；旧站点的编辑不会同步到这里。
