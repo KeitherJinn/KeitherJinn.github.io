@@ -2,7 +2,7 @@ const reel = 'https://youtu.be/40SFFLVlejY';
 const copy = {
   en: {
     nav:['Work','Blog','Experience'], occupation:'Game programmer / Software engineer',
-    intro:'I build gameplay systems and software tools. Three of my Unity games shipped to arcades during my internship at LiquidMeow Games.',
+    intro:'I programmed three Unity games that shipped to arcades and co-developed a C++ 3D game engine. At VisionNav Robotics, I test navigation and scheduling changes for autonomous forklifts and tuggers.',
     watch:'Watch the showreel', resume:'View experience', reel:'Gameplay showreel', work:'Selected work',
     search:'Search projects', filters:['All work','Games','Software'], none:'No matching projects. Try another search or category.',
     notes:'Technical blog', history:'Experience & background', contact:'Get in touch', copy:'Copy email', copied:'Email copied', close:'Close ×',
@@ -12,7 +12,7 @@ const copy = {
   },
   zh: {
     nav:['作品','博客','经历'], occupation:'游戏程序员 / 软件开发工程师',
-    intro:'我开发游戏玩法系统和软件工具。在 LiquidMeow Games 实习期间，我负责程序开发的三款 Unity 游戏已在线下机厅上线。',
+    intro:'我为三款已在线下机厅上线的 Unity 游戏开发了玩法系统，也参与开发过 C++ 3D 游戏引擎。在 VisionNav Robotics，我在工厂现场验证无人叉车和牵引车的导航与调度改进。',
     watch:'观看实机合集', resume:'查看经历', reel:'实机作品集', work:'精选作品',
     search:'搜索项目', filters:['全部作品','游戏开发','软件工程'], none:'没有匹配的项目，请更换关键词或分类。',
     notes:'技术博客', history:'经历与背景', contact:'联系我', copy:'复制邮箱', copied:'邮箱已复制', close:'关闭 ×',
@@ -26,7 +26,7 @@ const projects = [
     "id": "starsea",
     "group": 1,
     "image": "starsea-combat.jpg",
-    "tech": "Unity · C#",
+    "tech": "Unity",
     "title": [
       "Starsea Combat",
       "星海空战"
@@ -45,17 +45,17 @@ const projects = [
       "游戏开发工程师实习生"
     ],
     "desc": [
-      "Choose a ship, equip its modules and weapons, then take the loadout into a 3D dogfight.",
-      "为飞船选择模块和武器，驾驶配置好的机体进入 3D 太空战场。"
+      "A 3D arcade shooter with ship and weapon selection, missile evasion and shields.",
+      "一款 3D 飞船射击游戏。实机片段展示了机体与武器选择、导弹规避和护盾。"
     ],
     "body": [
       [
-        "I programmed the gameplay systems and logic for three Unity games at LiquidMeow Games. In Starsea Combat, the ship configuration flows into the combat encounter. The selectable modules and weapons let players customize their loadout before flying.",
-        "The arcade footage follows ship and weapon selection into flight. Watch for the changes in feedback when the player fires, evades a missile and raises a shield."
+        "At LiquidMeow Games, I developed the complete gameplay systems and program logic for three Unity titles that shipped to arcades. Across those releases I implemented three distinct combat systems, character state machines, enemy spawning, ship customization with selectable modules and weapons, and a three-choice upgrade shop. Starsea Combat is the 3D spaceship shooter in the portfolio.",
+        "In the reel, the player selects a ship and weapons, changes course as missiles approach, then raises a shield and returns fire."
       ],
       [
-        "我在 LiquidMeow Games 为三款机厅作品编写了完整的玩法系统和程序逻辑。《星海空战》把飞船配置和后续空战串在一起，玩家可以在起飞前选择机体模块和武器。",
-        "实机片段从机体与武器选择开始，随后进入空战。开火、躲避导弹和开启护盾时，可以观察相应的画面反馈。"
+        "在 LiquidMeow Games 实习期间，我负责三款已在线下机厅上线的 Unity 游戏的完整玩法系统与程序逻辑。三款合计的开发内容包括三套战斗系统、角色状态机、敌人生成、可选模块和武器的飞船配置，以及三选一升级商店。《星海空战》是其中的 3D 飞船射击游戏。",
+        "实机片段展示了机体与武器选择。进入空战后，可以看到飞船在导弹接近时改变航向、开启护盾并还击。"
       ]
     ]
   },
@@ -63,7 +63,7 @@ const projects = [
     "id": "fruit",
     "group": 1,
     "image": "fruit-shadow-duel.jpg",
-    "tech": "Unity · C#",
+    "tech": "Unity",
     "title": [
       "Fruit Shadow Duel",
       "水果影武决"
@@ -82,17 +82,17 @@ const projects = [
       "游戏开发工程师实习生"
     ],
     "desc": [
-      "A local multiplayer arena where portals reposition players and traps change the score.",
-      "在本地多人竞技场里穿过传送门，用场地机关影响比分。"
+      "Two players face off in a shared arena with a portal, a rotating blade and a button-operated flame trap.",
+      "两名玩家在同一竞技场交手。传送门改变角色位置，旋转刀臂与按钮喷火机关会影响对局。"
     ],
     "body": [
       [
-        "This party game was one of the three arcade titles for which I programmed the gameplay systems. The reel shows two players joining a shared arena and entering melee combat.",
-        "Watch the portal move a character across the arena. Later, a player steps on a button to activate a flame trap. The hit changes the score and the character respawns."
+        "Fruit Shadow Duel was the party game in my three-title arcade internship portfolio. I developed its gameplay systems and program logic.",
+        "The footage shows two players joining the arena for melee combat. A character crosses the arena through a portal. In a later sequence a player steps on a button, the flame trap activates and a hit is followed by a score change and respawn."
       ],
       [
-        "这是我在实习期间负责玩法程序的三款机厅游戏之一。视频中，两名玩家加入同一场对局，进入场地展开近战。",
-        "传送门会将角色移动到场地另一侧。在后续片段，玩家踩下按钮启动喷火机关，角色被击中后，分数改变，角色重生。"
+        "《水果影武决》是我在 LiquidMeow Games 实习期间开发的三款机厅游戏中的派对游戏。我负责这款游戏的玩法系统与程序逻辑。",
+        "实机中可以看到两名玩家加入同一场地展开近战，以及角色通过传送门抵达场地另一侧。后面的片段展示了踩下按钮、机关喷火、命中后比分变化与角色重生的过程。"
       ]
     ]
   },
@@ -100,7 +100,7 @@ const projects = [
     "id": "zero",
     "group": 1,
     "image": "zero-g-shooter.jpg",
-    "tech": "Unity · C#",
+    "tech": "Unity",
     "title": [
       "Zero-G Shooter",
       "失重射击"
@@ -119,31 +119,31 @@ const projects = [
       "游戏开发工程师实习生"
     ],
     "desc": [
-      "Collect resources in combat, choose from three upgrades, then return to the same multiplayer run.",
-      "在多人战斗中积累资源，从三项升级中做出选择，再回到同一局战斗。"
+      "A multiplayer arcade roguelike. The reel follows resources from combat into the upgrade shop and back into play.",
+      "一款机厅多人 Roguelike 射击游戏。实机片段展示了玩家在局内获取资源、购买升级和重返战斗的过程。"
     ],
     "body": [
       [
-        "This multiplayer roguelike was the third title in my arcade reel. I worked on enemy spawning and the three-choice upgrade shop as part of its gameplay systems.",
-        "The shop sequence is taken from one run. It follows resources earned during combat into a purchase and an offer refresh, then shows the player returning to combat with an updated status."
+        "Zero-G Shooter was the multiplayer roguelike in my arcade portfolio. I developed the gameplay systems and program logic. The reel shows the combat and upgrade loop in action.",
+        "The reel follows one run through combat, purchases and a shop refresh. The player closes the shop and resumes shooting with the updated status. The victory at the end of the reel comes from a different run."
       ],
       [
-        "这是机厅作品合集中的第三款游戏。我负责这款多人 Roguelike 的玩法系统，其中包括敌人生成机制和三选一升级商店。",
-        "商店片段来自同一局游戏。可以跟随战斗中获得的资源，观看购买、刷新选项和状态更新的过程，以及玩家如何回到战场。"
+        "《失重射击》是三款机厅作品中的多人 Roguelike。我负责玩法系统与程序逻辑。实机录像展示了战斗和局内升级如何衔接。",
+        "实机片段跟随同一局游戏中的战斗、购买与商店刷新。玩家关闭商店后，以更新后的状态继续射击；合集中最后的胜利画面来自另一局游戏。"
       ]
     ]
   },
   {
     "id": "siege",
     "group": 1,
-    "tech": "C++ · Lua · Bullet · FMOD",
+    "tech": "C++ · Lua · Bullet Physics · FMOD · JSON",
     "title": [
       "Siegebreaker: Warlords",
       "Siegebreaker: Warlords"
     ],
     "type": [
-      "PvE hero RTS / custom engine",
-      "PvE 英雄即时战略 / 自研引擎"
+      "PvE hero RTS / custom game engine",
+      "PvE 英雄即时战略 / 自研游戏引擎"
     ],
     "dates": "2025.09–2026.04",
     "place": [
@@ -155,17 +155,17 @@ const projects = [
       "玩法程序与游戏设计／音频与 UI 开发"
     ],
     "desc": [
-      "Gameplay, UI and 3D audio for a hero RTS built on a modular C++ engine.",
-      "为自研 C++ 引擎上的英雄即时战略游戏实现玩法、界面和空间音频。"
+      "I built 10+ gameplay object types, four Lua gameplay systems, and UI and positional audio for a PvE hero RTS.",
+      "为 PvE 英雄即时战略游戏实现了 10 种以上的玩法对象、四套 Lua 玩法系统，以及 UI 和 3D 空间音频。"
     ],
     "body": [
       [
-        "I co-developed the modular C++ 3D engine, which integrates Bullet physics and Lua scripting. I built more than ten gameplay object types and four Lua systems for aggro, neutral camps, difficulty and bonuses. I also designed attack abilities and neutral camps and tuned their balance.",
-        "I built a UI manager and reusable components with layouts defined in JSON. For 3D positional sound, I sequenced playback around FMOD’s asynchronous loading so sounds could play in the intended order. An audio resource pool let scenes reuse sounds that were no longer playing."
+        "I co-developed a modular C++ 3D engine with Bullet physics and Lua scripting. For the game, I implemented 10+ gameplay object types and four Lua systems for aggro, neutral camps, difficulty and bonuses. I designed attack abilities and neutral camps and tuned the game balance.",
+        "I built a UI manager and reusable components with layouts defined in JSON. For 3D positional audio, I used FMOD’s asynchronous loading API and sequenced playback so that cues played in the intended order once their assets were ready. I pooled unused audio resources for reuse across scene changes."
       ],
       [
-        "我参与开发了集成 Bullet 物理和 Lua 脚本的模块化 C++ 3D 引擎。我实现了十余种玩法对象和四套 Lua 系统，分别管理仇恨、中立营地、难度和加成，也参与设计攻击技能与中立营地，并调整数值平衡。",
-        "我编写了 UI 管理器与可复用组件，用 JSON 定义布局。空间音频采用 FMOD 的异步加载接口，加载完成后才按指定顺序播放。通过跨场景的音频资源池，其他场景可以复用已闲置的音频资源。"
+        "我与团队共同开发了集成 Bullet 物理和 Lua 脚本的模块化 C++ 3D 引擎。在游戏中，我实现了 10 种以上的玩法对象，以及管理仇恨、中立营地、难度和加成的四套 Lua 系统。我还设计了攻击技能与中立营地，并调整游戏平衡。",
+        "我编写了 UI 管理器和可复用的组件，用 JSON 定义界面布局。3D 空间音频使用 FMOD 的异步加载接口，我实现了播放顺序控制，待音频就绪后按预定顺序播放，并将闲置音频资源放入池中，供其他场景复用。"
       ]
     ]
   },
@@ -191,17 +191,17 @@ const projects = [
       "技术负责人／独立开发者"
     ],
     "desc": [
-      "Gameplay programming for a roguelike shooter and four C++ demos for Switch hardware.",
-      "主导 Roguelike 射击游戏的玩法编程，并用四个 C++ 演示验证 Switch 硬件功能。"
+      "I led gameplay programming for a third-person roguelike shooter and built four C++ demos to validate Switch hardware features.",
+      "主导第三人称 Roguelike 射击游戏的玩法编程，并编写四个 C++ 演示程序验证 Switch 实机功能。"
     ],
     "body": [
       [
-        "I led programming on a third-person roguelike shooter for Nintendo Switch. I independently implemented the generic state machine and reused it for characters and projectiles. A teammate used that same code to implement menu transitions. I also worked on combat, enemy spawning and object cleanup. On the console, frame rate could drop to about 5–10 FPS. Adjusting a Unity configuration setting resolved those drops.",
-        "I also developed a sumo game for up to four local players and a pachinko-style arcade game in Unity. I built four C++ demos to validate audio, touch input, joystick input and gyroscope input on the hardware."
+        "I led gameplay programming for the shooter, implementing combat, enemy spawning and object cleanup. I independently built the state-machine core used by characters and projectiles. A teammate reused it for the menus. On Switch hardware, the frame rate would sometimes drop to 5–10 FPS. I fixed those drops by adjusting a Unity setting.",
+        "I also developed two Unity games, a sumo game with controller support for up to four local players and a pachinko-style arcade game. I built four C++ demos to validate audio, touch input, joystick input and gyroscope functionality on the console."
       ],
       [
-        "我主导 Nintendo Switch 上一款第三人称 Roguelike 射击游戏的玩法编程，独立实现了通用状态机，并将它复用于角色和子弹。另一位队友调用这套代码实现了游戏菜单的状态切换。我还负责战斗、敌人生成与对象清理。游戏在实机上曾掉到约 5–10 FPS，我通过调整 Unity 配置解决了这类掉帧。",
-        "我还用 Unity 开发了最多支持四名本地玩家的相扑游戏和一款弹珠街机游戏，并编写四个 C++ 演示程序，在实机上验证音频、触摸、摇杆和陀螺仪功能。"
+        "我主导射击项目的玩法编程，实现了战斗、敌人生成与对象清理。角色和子弹使用的通用状态机核心由我独立实现，负责菜单的队友也复用了这套核心。游戏在 Switch 实机上曾掉至 5–10 FPS，我通过调整一项 Unity 设置修复了这个问题。",
+        "我还用 Unity 开发了支持最多四人同机手柄对战的相扑游戏，以及一款弹珠街机游戏。此外，我编写了四个 C++ 演示程序，在主机上验证音频、触摸、摇杆和陀螺仪功能。"
       ]
     ]
   },
@@ -227,17 +227,17 @@ const projects = [
       "玩法、UI、物理程序／独立开发者"
     ],
     "desc": [
-      "Box and sphere collisions in a team-built 3D engine, plus a 2D rhythm engine with timing judgment.",
-      "为团队的 3D 引擎实现盒体与球体碰撞，另开发包含节奏判定的 2D 音游引擎。"
+      "I implemented collisions and physics components in a team-built 3D engine, and built a separate 2D rhythm engine.",
+      "我在团队自研的 3D 引擎中实现碰撞检测与物理组件，另行开发了一套 2D 节奏游戏引擎。"
     ],
     "body": [
       [
-        "I co-developed a 3D engine from scratch. I implemented box and sphere collision detection and physics components, built hierarchical ImGui menus and global settings, and designed gameplay features and two levels.",
-        "In a separate project I built a C++/GLFW 2D rhythm engine. Its event-driven gameplay ties player input to timing judgments, with FMOD handling audio playback."
+        "I co-developed a 3D engine from scratch. I implemented box and sphere collision detection and physics components, and used ImGui to build hierarchical menus and global settings. I also designed gameplay features and two levels.",
+        "For a separate project, I built a 2D rhythm game engine in C++ with GLFW. The engine handles gameplay through events, judges the timing of player inputs and uses FMOD for audio playback."
       ],
       [
-        "我参与从零开发 3D 引擎，实现盒体与球体碰撞检测及物理组件，并用 ImGui 编写分级菜单与全局设置界面。我也设计了玩法和两个关卡。",
-        "在另一个项目中，我用 C++ 和 GLFW 制作了 2D 节奏游戏引擎，通过事件驱动的玩法逻辑处理输入与节奏判定，并用 FMOD 播放音频。"
+        "我与团队从零开发了 3D 引擎。我负责盒体与球体的碰撞检测及物理组件，用 ImGui 编写了分级菜单和全局设置界面，也设计了游戏玩法和两个关卡。",
+        "在另一个项目中，我以 C++ 和 GLFW 开发了 2D 节奏游戏引擎，通过事件驱动玩法逻辑，对玩家输入的时机进行判定，并使用 FMOD 播放音频。"
       ]
     ]
   },
@@ -263,26 +263,26 @@ const projects = [
       "独立开发者"
     ],
     "desc": [
-      "Four local models evaluated, two Android apps, a Win32 dice roller and this bilingual portfolio.",
-      "评估四个本地模型，在 AI 辅助下开发两个 Android 应用、Win32 掷骰器和这个双语作品集。"
+      "I evaluated four local language models and used AI assistance to build two Android apps, a Win32 dice roller and this bilingual portfolio.",
+      "我评估了四个本地大语言模型，并在 AI 辅助下开发了两个 Android 应用、一个 Win32 掷骰器和这个双语作品集网站。"
     ],
     "body": [
       [
-        "I deployed four language models locally and compared their coding ability, writing quality and efficiency with a rubric I developed. With AI assistance, I developed a Java Android media player, an Android dice roller and a C++/Win32 dice roller that saves its roll history to CSV.",
-        "For the media player, I directed and reviewed fixes to “play next” using a temporary playlist. I added duplicate detection and storage-use tracking. Before a listener confirms cleanup, the player checks references across playlists and playback queues so it can identify audio files that are no longer in use.",
-        "I used AI assistance to build this bilingual portfolio website with HTML, CSS and vanilla JavaScript. I supplied both résumés and the arcade reel, selected the featured projects and defined how the website should choose a language. The first version was deployed privately for review. The website defaults to Chinese for Chinese-language browsers and to English otherwise. Visitors can switch languages without closing a project, and the browser remembers their choice on later visits. Project search and category filters help recruiters find relevant work."
+        "I deployed four language models locally and developed a rubric to compare their coding ability, writing quality and efficiency. With AI assistance I built two Android apps in Java, a media player and a dice roller, and a desktop dice roller in C++ for Win32. The desktop app saves roll history to CSV.",
+        "For the Android media player, I directed and reviewed AI-assisted fixes to “play next” behavior using a temporary playlist. I added duplicate detection and storage-use tracking. Cleanup checks references across playlists and playback queues, and asks the user to confirm before deleting unused audio.",
+        "I also built and deployed this responsive portfolio with HTML, CSS and JavaScript using AI assistance. It showcases footage from the three shipped arcade games and supports bilingual project search and filtering. It opens in Chinese for browsers whose preferred language is Chinese, defaults to English otherwise and remembers a visitor’s manual selection."
       ],
       [
-        "我部署了四个本地大语言模型，制定量表比较编程能力、写作质量和效率。在 AI 辅助下，我开发了 Java Android 媒体播放器、Android 掷骰器和 C++/Win32 桌面掷骰器。桌面版用 CSV 保存投掷历史。",
-        "在媒体播放器中，我指导并审查了对“下一首播放”的修复，用临时播放列表处理模式切换。我加入了重复曲目检测和存储用量统计。清理流程会检查播放列表与队列对音频文件的引用，在用户确认后删除闲置文件。",
-        "我借助 AI，以 HTML、CSS 和原生 JavaScript 搭建了这个双语作品集网站。我提供两份简历和机厅作品视频，确定精选项目与语言规则，并将首版私密部署以供审阅。首次访问时，浏览器首选中文就显示中文，否则显示英文。读者可以在项目详情中直接切换语言，浏览器会记住选择，供下次访问使用。招聘方也可以通过搜索和分类筛选找到相关作品。"
+        "我在本地部署了四个大语言模型，并制定评分标准，比较它们的编程能力、写作质量和效率。在 AI 辅助下，我用 Java 开发了 Android 媒体播放器和掷骰器，又用 C++ 开发了 Win32 桌面掷骰器。桌面版可将投掷历史保存为 CSV。",
+        "在 Android 媒体播放器中，我指导并审查了 AI 辅助的修复，通过临时播放列表处理“下一首播放”的模式切换。我还加入了重复检测与存储用量统计。清理功能会核对各播放列表与播放队列对文件的引用，用户确认后才删除闲置音频。",
+        "我也在 AI 辅助下，用 HTML、CSS 和 JavaScript 开发并部署了这个响应式作品集网站。网站展示三款已上线机厅游戏的实机视频，支持中英文项目搜索与筛选。浏览器首选中文时显示中文，其余情况默认英文，并记住访客手动选择的语言。"
       ]
     ]
   },
   {
     "id": "planning",
     "group": 2,
-    "tech": "Unity · Simulation",
+    "tech": "Unity",
     "title": [
       "Autonomous Vehicle Path-Planning Simulation",
       "无人车路径规划仿真"
@@ -301,17 +301,17 @@ const projects = [
       "独立开发者"
     ],
     "desc": [
-      "A Unity test environment with 50+ possible routes and 20+ moving obstacles.",
-      "在含 50 多条可选路线和 20 多个动态障碍的 Unity 环境中测试外部规划算法。"
+      "A Unity simulator for testing path planners with 50+ possible routes and 20+ dynamic obstacles under limited environmental information.",
+      "用 Unity 搭建信息受限的路径规划测试环境，包含 50 条以上可选路线和 20 个以上动态障碍物。"
     ],
     "body": [
       [
-        "I built a Unity simulation to evaluate autonomous vehicle path planning when the planner has limited information about its surroundings. The road networks support over fifty possible routes and more than twenty moving obstacles.",
-        "The simulator withholds map data from external planning algorithms. This setup lets a planner encounter the routes and obstacles under the same information constraint it is meant to handle."
+        "I independently built a Unity simulation to evaluate autonomous vehicle path-planning algorithms with limited environmental information. I created a road network with 50+ possible routes and 20+ dynamic obstacles.",
+        "The simulator keeps map data hidden from external planning algorithms. This lets a planner run in the simulated environment without advance access to its full road layout."
       ],
       [
-        "我在 Unity 中搭建了无人车路径规划仿真环境，用于评估算法在环境信息有限时的表现。路网包含 50 多条可选路线和 20 多个动态障碍。",
-        "仿真器对外部规划算法隐藏地图数据，使规划程序在信息受限的情况下应对路线选择与动态障碍。"
+        "我独立开发了 Unity 无人车仿真系统，用于评估算法在环境信息受限时的路径规划表现，并搭建了包含 50 条以上可选路线和 20 个以上动态障碍物的路网。",
+        "仿真器对外部规划算法隐藏地图数据。规划程序可以在仿真环境里运行，但无法预先读取完整的道路布局。"
       ]
     ]
   }
@@ -769,8 +769,8 @@ const workRoles = [
       "项目工程师"
     ],
     [
-      "During factory deployments in Detroit, I analyzed how autonomous forklifts and tuggers navigated and scheduled tasks. I proposed changes to R&D and tested successive updates on site. Task execution times fell by 25–65%. I coordinated U.S. operations and maintenance with engineering in China, trained operators and helped resolve storage-location and fault-recovery issues. I advanced to grade P1.2 within one month, compared with the usual three to six.",
-      "在底特律的工厂部署中，我分析无人叉车与牵引车的导航和调度，向研发提出改动并在现场迭代验证，任务执行耗时缩短了 25%–65%。我协调美国工厂运营、维护人员与中国研发团队，培训操作员并处理库位更新和故障恢复问题。入职一个月内晋升至 P1.2 职级，常规周期为三至六个月。"
+      "Analyzed how autonomous forklifts and tuggers navigated and scheduled tasks during factory deployments in Detroit. Proposed changes to the R&D team and tested successive updates on site. Task execution times fell by 25–65% during deployment.\n\nCoordinated U.S. factory operations, maintenance and management with R&D and engineering teams in China. Trained operators and provided on-site guidance for storage-location updates and robot fault recovery, correcting errors and resetting the system in exceptional cases. Promoted to grade P1.2 within one month, compared with the usual three to six months.",
+      "在底特律工厂部署无人叉车和牵引车期间，分析车辆导航与任务调度，向研发团队提出改进建议，并在现场逐版验证。部署期间，任务执行耗时缩短了 25%–65%。\n\n协调美国工厂的运营、维护和管理人员与中国研发团队，把现场需求转化为工程反馈。通过操作培训、现场指导与及时纠错，处理库位更新和机器人故障恢复中的人机交互问题，必要时执行系统重置。入职一个月内晋升至 P1.2 职级，常规晋升周期为三至六个月。"
     ]
   ]
 ];
@@ -784,20 +784,20 @@ const internshipRoles = [
       "研究助理"
     ],
     [
-      "In Shenzhen I worked on two Unity tools powered by language models. For the scene editor, I adapted an open-source integration to expose the scene hierarchy and give the model tools for instantiating prefabs and changing their transforms. A user could specify an object count and placement bounds in plain language. The object-creation interface instantiated more than 100 objects within 0.25 seconds.\n\nFor a Unity RPG, I integrated conversations with the quest system. Character profiles and story context could be edited in-game. An NPC could respond in character to free-form input, issue a quest, advance it and grant rewards based on the player’s actions and the quest conditions.",
-      "在腾讯深圳实习时，我为 Unity 开发了两个大语言模型应用。在场景编辑器中，我改进了开源集成，让模型读取场景层级，并通过工具实例化预制体、修改物体的位置等变换属性。用户用自然语言指定数量和摆放范围后，物体创建接口可在 0.25 秒内生成 100 多个场景物体。\n\n在另一款 Unity RPG 中，我把 NPC 对话接入任务流程。开发者可以在游戏内调整角色设定和剧情背景，玩家则可以自由输入对话。NPC 依据设定回应，并根据玩家行为和任务条件派发任务、推进进度和发放奖励。"
+      "Built and optimized a Unity scene creation tool in Shenzhen using an open-source LLM integration. Users populated scenes with existing prefabs through natural-language commands. Users could specify object counts and placement bounds. The integration exposed the scene hierarchy and tools for instantiating and transforming prefabs. Its object-creation interface generated 100+ scene objects within 0.25 seconds.\n\nIntegrated an LLM-powered NPC interaction system into a Unity RPG. Character profiles and story context could be edited in-game. NPCs responded in character to free-form player input, issued and advanced quests, and granted rewards based on player actions and quest conditions.",
+      "在深圳实习期间，基于开源的 Unity 大语言模型集成开发并优化场景创建工具。用户可以用自然语言指定物体数量和摆放范围。工具向模型提供场景层级信息，并支持实例化现有预制体和调整物体变换。物体创建接口可在 0.25 秒内生成 100 个以上的场景物体。\n\n为一款 Unity RPG 接入大语言模型驱动的 NPC 交互系统，支持在游戏中配置角色设定和剧情背景。NPC 能以角色身份回应玩家自由输入的内容，并根据玩家行为和任务条件派发任务、推进任务进度及发放奖励。"
     ]
   ],
   [
     "2025.05–2025.07",
     "LiquidMeow Games",
     [
-      "Game Development Engineer Intern",
-      "游戏开发工程师实习生"
+      "Game Development Engineer",
+      "游戏开发工程师"
     ],
     [
-      "In Hangzhou I programmed the full gameplay systems and logic for three Unity titles that shipped to arcades. Across these games I implemented three combat systems, local controller input for up to four players, ship loadouts, state machines, enemy spawning and a three-choice upgrade shop.\n\nI also designed mechanics and levels for five shipped titles, collaborating with artists, designers and programmers. I tested level difficulty, map exploration and gameplay edge cases across more than five projects.",
-      "在杭州实习期间，我为三款已在线下机厅上线的 Unity 游戏编写了完整的玩法系统和程序逻辑。开发内容包括三套战斗系统、最多四人的本地手柄输入、飞船配置、角色状态机、敌人生成与三选一升级商店。\n\n我还与美术、策划及程序团队合作，为五款已上线作品设计玩法和关卡，并在五个以上项目中测试关卡难度、地图探索和玩法边界情况。"
+      "Programmed the complete gameplay systems for a 3D spaceship shooter, a party game and a multiplayer roguelike. All three Unity games shipped to arcades. Implemented three distinct combat systems, controller support for up to four local players, selectable ship modules and weapons, character state machines, enemy spawning and a three-choice upgrade shop.\n\nDesigned mechanics and levels for five shipped titles, working with programmers, artists and designers. Across more than five projects, tested functionality, playtested level difficulty and checked edge cases in map exploration and gameplay.",
+      "在杭州实习期间，为三款已在线下机厅上线的 Unity 游戏编写完整的玩法系统与程序逻辑，类型分别为 3D 飞船射击、派对游戏和多人 Roguelike。实现三套战斗系统、最多四人的本地手柄操作、飞船模块与武器选择、角色状态机、敌人生成和三选一升级商店。\n\n与程序、美术和策划合作，为五款已上线游戏设计玩法机制与关卡。在超过五个项目中进行功能测试和难度试玩，检查地图探索与玩法中的边界情况。"
     ]
   ],
   [
@@ -808,8 +808,8 @@ const internshipRoles = [
       "信息技术教师"
     ],
     [
-      "I taught computer science fundamentals and introductory C to more than 100 students across two high school classes. I prepared lessons and assignments and organized a C programming competition for over 50 participants, including problem selection, venue setup and scoring criteria.",
-      "我为西安交通大学附属中学两个班的 100 余名高中生讲授计算机基础与 C 语言入门，编写教材和作业。我还组织了 50 余人参加的校内 C 语言竞赛，负责选题、场地协调和评分标准。"
+      "Taught computer science fundamentals and introductory C programming to 100+ students across two high school classes in Xi’an. Developed course materials and assignments. Organized a school C programming competition for 50+ participants, coordinating the venue, selecting problems and setting scoring criteria.",
+      "在西安交通大学附属中学，为两个班共 100 余名高中生讲授计算机基础与 C 语言入门，编写课程材料和作业。组织了 50 余人参加的校内 C 语言编程竞赛，负责场地协调、选题和评分标准制定。"
     ]
   ]
 ];
@@ -857,27 +857,27 @@ const education = [
 const skills = [
   {
     "label": [
-      "Programming",
-      "编程语言"
+      "Programming and web development",
+      "编程与网页开发"
     ],
     "text": [
-      "C++, C#, Lua, Python, Java, SQL, JavaScript, HTML",
-      "C++、C#、Lua、Python、Java、SQL、JavaScript、HTML"
+      "C++, C#, Lua, Python, Java, SQL, HTML, CSS, JavaScript",
+      "C++、C#、Lua、Python、Java、SQL、HTML、CSS、JavaScript"
     ]
   },
   {
     "label": [
-      "Game engines & libraries",
+      "Game engines and libraries",
       "游戏引擎与开发库"
     ],
     "text": [
-      "Unity, Unreal Engine 4, GLFW, RPG Maker MV, Bullet Physics, FMOD, ImGui",
-      "Unity、Unreal Engine 4、GLFW、RPG Maker MV、Bullet Physics、FMOD、ImGui"
+      "Unity, Unreal Engine 4, GLFW, RPG Maker MV, FMOD, Bullet Physics, ImGui",
+      "Unity、Unreal Engine 4、GLFW、RPG Maker MV、FMOD、Bullet Physics、ImGui"
     ]
   },
   {
     "label": [
-      "Platforms & tools",
+      "Platforms and tools",
       "平台与工具"
     ],
     "text": [
@@ -891,8 +891,8 @@ const skills = [
       "语言"
     ],
     "text": [
-      "English and Mandarin Chinese",
-      "英语、汉语普通话"
+      "English, Mandarin Chinese",
+      "英语、普通话"
     ]
   }
 ];
@@ -904,8 +904,8 @@ const interests = [
       "电竞赛事"
     ],
     "text": [
-      "I captained a nine-person team to fifth place in the 2024 World of Warships King of the Sea Asia Championship (KOTS 17).",
-      "我担任九人队伍的指挥，在 2024 年《战舰世界》King of the Sea 第 17 届亚洲赛中获得第五名。"
+      "Commanded a team of nine that placed fifth in the 2024 World of Warships King of the Sea Asia Championship (KOTS 17). The clan has remained among the top-ranked teams since the tournament.",
+      "担任九人队伍的指挥，在 2024 年《战舰世界》King of the Sea 第 17 届亚洲锦标赛中获得第五名。赛后，所在军团持续位居前列。"
     ]
   },
   {
@@ -914,8 +914,8 @@ const interests = [
       "小说创作"
     ],
     "text": [
-      "I worked as a signed online fiction writer. I also write on a forum, where my work has consistently ranked among its top twenty for popularity.",
-      "我曾签约从事网络小说创作，也在论坛写作，作品热度长期位居全站前二十。"
+      "Worked as a signed online fiction writer. My writing on an online forum has consistently ranked in the top 20 by popularity.",
+      "曾是签约网络小说作者，也在论坛写作，作品热度长期位居全站前二十。"
     ]
   }
 ];

@@ -26,8 +26,7 @@ header :focus-visible,.hero :focus-visible,#notes :focus-visible { outline-color
 header,footer { background: var(--night); color: #f2f6ff; }
 header { border-bottom: 1px solid #344051; position: relative; z-index: 1; }
 .bar { min-height: 68px; display: flex; align-items: center; gap: 26px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.12rem var(--display); }
-.logo { background: var(--orange); color: #21160f; padding: 6px 7px; border-radius: 8px 2px 8px 2px; font: bold italic 1.25rem/.95 var(--mono); letter-spacing: -.14em; }
+.brand { font: 700 1.12rem var(--display); }
 nav { margin-left: auto; display: flex; gap: 28px; }
 nav a { font-size: .93rem; color: #d1dbe8; }
 nav a:hover,footer a:hover { color: var(--ice); }
@@ -136,8 +135,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 680px) {
   .bar,.inner,.hero-grid,.gallery-inner { width: 90vw; }
   .bar { min-height: 62px; gap: 10px; flex-wrap: wrap; padding-block: 9px; }
-  .brand { gap: 5px; font-size: .95rem; }
-  .logo { font-size: 1rem; }
+  .brand { font-size: .95rem; }
   nav { gap: 11px; }
   nav a,#language { font-size: .82rem; }
   #language { padding: 4px 6px; }
