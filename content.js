@@ -3,8 +3,9 @@ const copy = {
   en: {
     nav:['Work','Blog','Experience'], occupation:'Game programmer / Software engineer',
     intro:'I programmed three Unity games that shipped to arcades and co-developed a C++ 3D game engine. At VisionNav Robotics, I test navigation and scheduling changes for autonomous forklifts and tuggers.',
-    watch:'Watch the showreel', resume:'View experience', reel:'Gameplay showreel', work:'Selected work',
-    reelTitle:'Arcade gameplay showreel', reelPlay:'Play the three-game showreel', reelExternal:'Watch on YouTube',
+    watch:'Watch the enhanced showreel', resume:'View experience', reel:'Gameplay showreel', work:'Selected work',
+    reelTitle:'Enhanced arcade showreel', reelPlay:'Play the enhanced showreel', reelExternal:'Watch the original on YouTube',
+    reelManual:'Press Play in the video controls to start.', reelFailed:'The enhanced video could not be loaded. You can watch the original on YouTube.',
     gameplayVideo:'Gameplay video', watchGameplay:'Watch gameplay', videoUnavailable:'The video could not be loaded. You can watch the showreel on YouTube below.',
     search:'Search projects', filters:['All work','Games','Software'], none:'No matching projects. Try another search or category.',
     notes:'Technical blog', history:'Experience & background', contact:'Get in touch', copy:'Copy email', copied:'Email copied', close:'Close ×',
@@ -15,8 +16,9 @@ const copy = {
   zh: {
     nav:['作品','博客','经历'], occupation:'游戏程序员 / 软件开发工程师',
     intro:'我为三款已在线下机厅上线的 Unity 游戏开发了玩法系统，也参与开发过 C++ 3D 游戏引擎。在 VisionNav Robotics，我在工厂现场验证无人叉车和牵引车的导航与调度改进。',
-    watch:'观看实机合集', resume:'查看经历', reel:'实机作品集', work:'精选作品',
-    reelTitle:'机厅游戏实机合集', reelPlay:'播放三款游戏实机合集', reelExternal:'在 YouTube 上观看',
+    watch:'观看增强版实机合集', resume:'查看经历', reel:'实机作品集', work:'精选作品',
+    reelTitle:'机厅实机合集（增强版）', reelPlay:'播放增强版合集', reelExternal:'在 YouTube 观看原版',
+    reelManual:'请按播放器内的播放键开始观看。', reelFailed:'增强版视频暂时无法加载，可在 YouTube 观看原版。',
     gameplayVideo:'实机视频', watchGameplay:'观看实机片段', videoUnavailable:'未能加载视频。你可以通过下方链接前往 YouTube 观看实机合集。',
     search:'搜索项目', filters:['全部作品','游戏开发','软件工程'], none:'没有匹配的项目，请更换关键词或分类。',
     notes:'技术博客', history:'经历与背景', contact:'联系我', copy:'复制邮箱', copied:'邮箱已复制', close:'关闭 ×',

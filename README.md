@@ -10,7 +10,8 @@
 - **实机截图**：图片放在 `media/`，在对应项目里填写文件名。同名替换会更新原图。
 - **版式、交互和页面结构**：分别在 `style.css`、`app.js` 和 `index.html`。
 - **单款游戏的实机视频**放在 `media/`，对应项目在 `content.js` 的 `video` 字段指定 MP4 文件名，`image` 字段指定播放前的封面。
-- **YouTube 合集**可以在首页播放，也可以通过原链接在 YouTube 观看。更换合集时，在整个仓库搜索旧视频 ID，同步更新播放地址和外链。
+- **首页增强版合集**使用原始 1080p MP4。更新时，将新的成片上传到 GitHub Release，再将 `index.html` 中 `#reel-player` 的 `data-src` 更新为新附件的下载地址。
+- **YouTube 原版入口**保留在首页和相关项目详情中。如需更换外链，更新 `index.html` 里的链接及 `content.js` 顶部的 `reel`。
 
 ## 预览和发布
 

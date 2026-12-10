@@ -22,26 +22,45 @@ function write(id,value){el(id).textContent=value}
 const reelPlayer = el('reel-player');
 const reelButton = el('reel-play');
 const reelButtonLabel = el('reel-play-label');
+const reelVideo = el('reel-video');
+let reelStatus = '';
+
+function setReelStatus(key){
+  reelStatus=key;
+  write('reel-status',key?t()[key]:'');
+}
 
 function showReelLabels(){
   write('reel-title',t().reelTitle);
   write('reel-external',t().reelExternal);
   reelButtonLabel.textContent=t().reelPlay;
   reelButton.setAttribute('aria-label',t().reelPlay);
-  const frame=reelPlayer.querySelector('iframe');
-  if(frame)frame.title=t().reelTitle;
+  setReelStatus(reelStatus);
 }
 reelButton.addEventListener('click',()=>{
-  const frame=document.createElement('iframe');
-  const videoId=new URL(reel).pathname.slice(1);
-  frame.title=t().reelTitle;
-  frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
-  frame.allowFullscreen=true;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&playsinline=1&rel=0';
-  reelPlayer.replaceChildren(frame);
-  frame.focus();
+  reelButton.hidden=true;
+  reelVideo.hidden=false;
+  reelVideo.src=reelPlayer.dataset.src;
+  reelVideo.focus({preventScroll:true});
+  reelVideo.play().catch(error=>{
+    if(!reelVideo.hidden && error.name==='NotAllowedError' && !reelVideo.error){
+      setReelStatus('reelManual');
+    }
+  });
 });
+reelVideo.addEventListener('playing',()=>setReelStatus(''));
+reelVideo.addEventListener('error',()=>{
+  if(reelVideo.hasAttribute('src'))setReelStatus('reelFailed');
+});
+function resetReel(){
+  if(reelVideo.hidden)return;
+  reelVideo.pause();
+  reelVideo.removeAttribute('src');
+  reelVideo.load();
+  reelVideo.hidden=true;
+  reelButton.hidden=false;
+  setReelStatus('');
+}
 
 const gallery = projects.filter(project=>project.image);
 function showFeature(){
@@ -188,7 +207,7 @@ function showDetail(){
   const item=kind==='project'?projects.find(p=>p.id===id):kind==='post'?notes.find(p=>p.id===id):null;
   const dialog=el('detail');
   if(!item){if(dialog.open)dialog.close();return}
-  if(reelPlayer.querySelector('iframe'))reelPlayer.replaceChildren(reelButton);
+  resetReel();
   prepareDetail(item,kind+'/'+id);
   const heading='<span class="meta">'+tx(item.type || item.topic)+'</span><h2 id="detail-title">'+tx(item.title)+'</h2>';
   const body=kind==='project'?tx(item.body).map(p=>'<p>'+p+'</p>').join(''):'';
