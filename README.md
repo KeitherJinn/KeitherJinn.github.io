@@ -1,5 +1,7 @@
 # Daoming Wang · Game Programming & Software Engineering
 
+**简体中文** · [English](README.en.md)
+
 双语作品集：[打开网站](https://keitherjinn.github.io/) · [技术博客](https://keitherjinn.github.io/#notes)
 
 本仓库中的静态文件由 GitHub Pages 直接提供，无需构建。浏览器首选中文时显示中文，其余语言默认英文，访客可以切换语言。
@@ -10,8 +12,9 @@
 - **实机截图**：图片放在 `media/`，在对应项目里填写文件名。同名替换会更新原图。
 - **版式、交互和页面结构**：分别在 `style.css`、`app.js` 和 `index.html`。
 - **单款游戏的实机视频**放在 `media/`，对应项目在 `content.js` 的 `video` 字段指定 MP4 文件名，`image` 字段指定播放前的封面。
-- **首页增强版合集**使用原始 1080p MP4。更新时，将新的成片上传到 GitHub Release，再将 `index.html` 中 `#reel-player` 的 `data-src` 更新为新附件的下载地址。
-- **YouTube 原版入口**保留在首页和相关项目详情中。如需更换外链，更新 `index.html` 里的链接及 `content.js` 顶部的 `reel`。
+- **首页实机合集**使用 1080p MP4。更新时，将新的成片作为附件上传到 GitHub Release，再将 `index.html` 中 `#reel-player` 的 `data-src` 更新为新附件的下载地址。
+- **YouTube 观看入口**位于首页和相关项目详情中。如需更换外链，更新 `index.html` 里的链接及 `content.js` 顶部的 `reel`。
+- 请在**同一次改动**中更新 `README.md` 和 `README.en.md`，并核对两版的示例、链接和操作步骤。
 
 ## 预览和发布
 
