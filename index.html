@@ -24,7 +24,7 @@
         <h1>Daoming <span>Wang<span class="period">.</span></span></h1>
         <p class="lead" id="intro"></p>
         <div class="actions">
-          <a class="primary play-link" id="watch" href="https://youtu.be/40SFFLVlejY" target="_blank" rel="noopener noreferrer"></a>
+          <a class="primary play-link" id="watch" href="#showreel"></a>
           <a class="secondary" id="see-resume" href="#resume"></a>
         </div>
       </div></div>
@@ -36,6 +36,24 @@
     <div class="section-head"><h2 id="work-title"></h2><label class="search-box"><span id="search-label" class="sr"></span><input id="search" type="search"></label></div>
     <div id="filters" class="filters"></div><div class="cards" id="projects"></div><p id="no-results" role="status" hidden></p>
   </div></section>
+  <section id="showreel" aria-labelledby="reel-title">
+    <div class="inner reel-layout">
+      <div class="reel-heading">
+        <h2 id="reel-title">Gameplay showreel</h2>
+        <a id="reel-external" href="https://youtu.be/40SFFLVlejY" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      </div>
+      <div id="reel-player">
+        <button type="button" id="reel-play">
+          <span class="reel-stills" aria-hidden="true">
+            <img src="./media/starsea-combat.jpg" loading="lazy" alt="">
+            <img src="./media/fruit-shadow-duel.jpg" loading="lazy" alt="">
+            <img src="./media/zero-g-shooter.jpg" loading="lazy" alt="">
+          </span>
+          <span class="reel-play-caption"><span id="reel-play-label">Play showreel</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
   <section id="notes"><div class="inner"><h2 id="notes-title"></h2><div id="articles"></div></div></section>
   <section id="resume"><div class="inner"><h2 id="resume-title"></h2><div class="resume-grid"><section id="history"></section><aside id="background"></aside></div></div></section>
 </main>

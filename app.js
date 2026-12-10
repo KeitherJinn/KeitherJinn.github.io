@@ -19,6 +19,30 @@ const dialogLanguage = document.createElement('button');
 dialogLanguage.type='button';
 document.querySelector('.dialog-top').prepend(dialogLanguage);
 function write(id,value){el(id).textContent=value}
+const reelPlayer = el('reel-player');
+const reelButton = el('reel-play');
+const reelButtonLabel = el('reel-play-label');
+
+function showReelLabels(){
+  write('reel-title',t().reelTitle);
+  write('reel-external',t().reelExternal);
+  reelButtonLabel.textContent=t().reelPlay;
+  reelButton.setAttribute('aria-label',t().reelPlay);
+  const frame=reelPlayer.querySelector('iframe');
+  if(frame)frame.title=t().reelTitle;
+}
+reelButton.addEventListener('click',()=>{
+  const frame=document.createElement('iframe');
+  const videoId=new URL(reel).pathname.slice(1);
+  frame.title=t().reelTitle;
+  frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+  frame.allowFullscreen=true;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&playsinline=1&rel=0';
+  reelPlayer.replaceChildren(frame);
+  frame.focus();
+});
+
 const gallery = projects.filter(project=>project.image);
 function showFeature(){
   const project=gallery.find(item=>item.id===featuredGame);
@@ -43,7 +67,7 @@ el('game-selector').addEventListener('click',event=>{
 function projectMarkup(p){
   const image = p.image ? '<img src="./media/'+p.image+'" alt="" loading="lazy">' : '';
   return '<a class="card '+(p.image?'':'text-card')+'" href="#project/'+p.id+'">'+image+
-    '<div class="card-body"><span class="type">'+tx(p.type)+'</span><h3>'+tx(p.title)+'</h3><p>'+tx(p.desc)+'</p><div class="card-foot"><span class="tag">'+p.tech+'</span><span class="card-detail">'+t().details+'</span></div></div></a>';
+    '<div class="card-body"><span class="type">'+tx(p.type)+'</span><h3>'+tx(p.title)+'</h3><p>'+tx(p.desc)+'</p><div class="card-foot"><span class="tag">'+p.tech+'</span><span class="card-detail">'+(p.video?t().watchGameplay:t().details)+'</span></div></div></a>';
 }
 function showProjects(){
   const query = el('search').value.trim().toLowerCase();
@@ -102,7 +126,7 @@ function render(){
   dialogLanguage.textContent=el('language').textContent;
   el('language').setAttribute('aria-label',lang==='en'?'切换到中文':'Switch to English');
   for(const [id,key] of Object.entries({'occupation':'occupation','intro':'intro','watch':'watch','see-resume':'resume','work-title':'work','notes-title':'notes','resume-title':'history','contact-label':'contact','copy':'copy','no-results':'none','search-label':'search','close':'close'}))write(id,c[key]);
-  showGallery();
+  showGallery();showReelLabels();
   el('search').placeholder=c.search;
   el('filters').innerHTML=c.filters.map((s,i)=>'<button data-filter="'+i+'" type="button">'+s+'</button>').join('');
   el('articles').innerHTML=notes.map(n=>'<a class="article-link" href="#post/'+n.id+'"><span class="meta">'+tx(n.topic)+'</span><strong>'+tx(n.title)+'</strong></a>').join('');
@@ -123,20 +147,66 @@ function renderArticle(sections){
   }
   return article;
 }
+function clearDetailMedia(){
+  const player=el('detail-content').querySelector('video');
+  if(player){
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+  }
+}
+
+function prepareDetail(item,route){
+  const content=el('detail-content');
+  if(content.dataset.route===route)return;
+  clearDetailMedia();
+  content.dataset.route=route;
+  content.innerHTML='<div class="detail-intro"></div><div class="detail-media"></div><div class="detail-body"></div>';
+  const media=content.querySelector('.detail-media');
+  if(item.video){
+    const player=document.createElement('video');
+    player.className='project-video';
+    player.controls=true;
+    player.playsInline=true;
+    player.preload='none';
+    player.poster='./media/'+item.image;
+    const status=document.createElement('p');
+    status.setAttribute('role','status');
+    status.hidden=true;
+    player.addEventListener('error',()=>{status.hidden=false});
+    player.src='./media/'+item.video;
+    media.append(player,status);
+  }else if(item.image){
+    const image=document.createElement('img');
+    image.src='./media/'+item.image;
+    media.append(image);
+  }
+  el('detail').scrollTop=0;
+}
 function showDetail(){
   const [kind,id]=location.hash.slice(1).split('/');
   const item=kind==='project'?projects.find(p=>p.id===id):kind==='post'?notes.find(p=>p.id===id):null;
   const dialog=el('detail');
   if(!item){if(dialog.open)dialog.close();return}
+  if(reelPlayer.querySelector('iframe'))reelPlayer.replaceChildren(reelButton);
+  prepareDetail(item,kind+'/'+id);
   const heading='<span class="meta">'+tx(item.type || item.topic)+'</span><h2 id="detail-title">'+tx(item.title)+'</h2>';
-  const media=item.image?'<img alt="'+t().photo+tx(item.title)+'" src="./media/'+item.image+'">':'';
   const body=kind==='project'?tx(item.body).map(p=>'<p>'+p+'</p>').join(''):'';
   const action=(item.image||item.id==='feedback')?'<a class="primary" href="'+reel+'" target="_blank" rel="noopener noreferrer">'+t().watchFull+'</a>':'';
   const credit=kind==='project'?'<p class="project-credit">'+[dateRange(item.dates),tx(item.role),tx(item.place),item.tech].filter(Boolean).join(' · ')+'</p>':'';
   const content=el('detail-content');
-  content.innerHTML=heading+credit+media+body;
-  if(kind==='post')content.append(renderArticle(tx(item.body)));
-  if(action)content.insertAdjacentHTML('beforeend',action);
+  content.querySelector('.detail-intro').innerHTML=heading+credit;
+  const media=content.querySelector('.detail-media');
+  if(item.video){
+    media.querySelector('video').setAttribute('aria-label',tx(item.title)+' · '+t().gameplayVideo);
+    media.querySelector('[role="status"]').textContent=t().videoUnavailable;
+  }else if(item.image){
+    media.querySelector('img').alt=t().photo+tx(item.title);
+  }
+  const description=content.querySelector('.detail-body');
+  description.innerHTML=body;
+  if(kind==='post')description.append(renderArticle(tx(item.body)));
+  if(action)description.insertAdjacentHTML('beforeend',action);
   if(!dialog.open){dialog.showModal();dialog.scrollTop=0}
 }
 document.addEventListener('click',event=>{
@@ -152,6 +222,13 @@ function exitDetail(){
   if(opener)opener.focus({preventScroll:true});else document.querySelector(target)?.scrollIntoView();
 }
 window.addEventListener('hashchange',showDetail);
+el('detail').addEventListener('close',()=>{
+  if(el('detail').open)return;
+  clearDetailMedia();
+  const content=el('detail-content');
+  content.replaceChildren();
+  delete content.dataset.route;
+});
 el('close').addEventListener('click',exitDetail);
 el('detail').addEventListener('cancel',e=>{e.preventDefault();exitDetail()});
 el('detail').addEventListener('click',e=>{if(e.target===el('detail')){const b=el('detail').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)exitDetail()}});
