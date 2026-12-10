@@ -21,7 +21,6 @@ document.querySelector('.dialog-top').prepend(dialogLanguage);
 function write(id,value){el(id).textContent=value}
 const reelPlayer = el('reel-player');
 const reelButton = el('reel-play');
-const reelButtonLabel = el('reel-play-label');
 const reelVideo = el('reel-video');
 let reelStatus = '';
 
@@ -33,7 +32,6 @@ function setReelStatus(key){
 function showReelLabels(){
   write('reel-title',t().reelTitle);
   write('reel-external',t().reelExternal);
-  reelButtonLabel.textContent=t().reelPlay;
   reelButton.setAttribute('aria-label',t().reelPlay);
   setReelStatus(reelStatus);
 }
