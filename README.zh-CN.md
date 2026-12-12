@@ -1,25 +1,34 @@
-# Daoming Wang · Game Programming & Software Engineering
+# Daoming Wang · 游戏玩法开发与软件工程
 
 **简体中文** · [English](README.md)
 
-双语作品集：[打开网站](https://keitherjinn.github.io/) · [技术博客](https://keitherjinn.github.io/#notes)
+[打开作品集](https://keitherjinn.github.io/) · [观看 82 秒实机合集](https://keitherjinn.github.io/#showreel) · [阅读技术博客](https://keitherjinn.github.io/#notes)
 
-本仓库中的静态文件由 GitHub Pages 直接提供，无需构建。浏览器首选中文时显示中文，其余语言默认英文，访客可以切换语言。
+我在 LiquidMeow Games 为三款已在机厅上线的 Unity 游戏编写了玩法系统，也参与开发过自研 C++ 3D 游戏引擎。网站通过实机视频、工程项目和交互示例展示我处理过的具体技术问题。
 
-## 更新内容
+## 浏览作品集
 
-- **作品、博客、个人经历和双语文案**：编辑 `content.js`。在 `projects` 或 `notes` 中复制同类条目，为新条目设置唯一的 `id`，填写英、中两个版本。已分享的条目应沿用原 `id`，以保留直达链接。
-- **实机截图**：图片放在 `media/`，在对应项目里填写文件名。同名替换会更新原图。
-- **版式、交互和页面结构**：分别在 `style.css`、`app.js` 和 `index.html`。
-- **单款游戏的实机视频**放在 `media/`，对应项目在 `content.js` 的 `video` 字段指定 MP4 文件名，`image` 字段指定播放前的封面。
-- **首页实机合集**使用 1080p MP4。更新时，将新的成片作为附件上传到 GitHub Release，再将 `index.html` 中 `#reel-player` 的 `data-src` 更新为新附件的下载地址。
-- **YouTube 观看入口**位于首页和相关项目详情中。如需更换外链，更新 `index.html` 里的链接及 `content.js` 顶部的 `reel`。
-- 请在**同一次改动**中更新 `README.md` 和 `README.zh-CN.md`，并核对两版的示例、链接和操作步骤。
+| 板块 | 内容 |
+| --- | --- |
+| [上线游戏](https://keitherjinn.github.io/#work) | 分别观看[《星海空战》](https://keitherjinn.github.io/#project/starsea)、[《水果影武决》](https://keitherjinn.github.io/#project/fruit)和[《失重射击》](https://keitherjinn.github.io/#project/zero)的实机片段。 |
+| [经历与背景](https://keitherjinn.github.io/#resume) | 直接阅读完整的工作与实习经历，两个栏目分别以 VisionNav Robotics 和腾讯开头。[教育与技能](https://keitherjinn.github.io/#skills)也在同一页面。 |
+| [工程项目](https://keitherjinn.github.io/#engineering) | 浏览即时战略游戏、Nintendo Switch 项目、自研引擎和软件工具。可用中英文搜索全部 8 个项目。 |
+| [技术博客](https://keitherjinn.github.io/#notes) | 9 篇文章均配有交互示例或实机画面。可以调整[球体半径](https://keitherjinn.github.io/#post/physics-system)、测试[连续请求冲刺](https://keitherjinn.github.io/#post/state-machine)，也可以分步回放[喷火机关](https://keitherjinn.github.io/#post/feedback)。 |
+
+网站支持电脑和手机，无需登录。首次访问时，浏览器首选中文的访客会看到中文版，其余访客默认看到英文版。网站会记住手动切换的语言。[联系区域](https://keitherjinn.github.io/#contact)仅提供求职邮箱，经历可以在页面上直接阅读，无需下载简历。
+
+## 维护网站
+
+GitHub Pages 直接发布仓库中的静态文件，无需构建。
+
+- **内容和排序**。编辑 `content.js`。保留原有项目和文章的 ID，确保已分享的链接继续可用。新增内容时填写中英文两版。用 `\n` 分隔经历要点。`projectHighlights` 的顺序决定工程项目排序，上线游戏也可通过搜索找到。
+- **排版和交互**。编辑 `index.html`、`style.css` 和 `app.js`。图标位于 `icons.js`，字体及许可文件位于 `fonts/`。修改带版本标识的脚本或样式表时，同步更新 `index.html` 中对应的查询参数。
+- **技术演示**。在 `demo-game.js` 或 `demo-tools.js` 中按文章 ID 注册示例，样式写在同名 CSS 文件中。碰撞检测文章位于博客头版。喷火机关回放使用 `app.js` 中对应《水果影武决》视频的时间点，剪辑视频后请重新核对。
+- **视频和截图**。将项目截图及视频放入 `media/`，在 `content.js` 中填写项目的 `image` 和 `video`。更新合集时，将 1080p MP4 上传为 GitHub Release 附件，再更新 `index.html` 中 `#reel-player` 的 `data-src`。保持 `index.html` 中的 YouTube 备用链接与 `content.js` 中的 `reel` 一致。
+- **双语说明**。同时更新 `README.md` 和 `README.zh-CN.md`，核对语言切换入口、链接和示例。
 
 ## 预览和发布
 
-小改动可直接在 GitHub 网页中打开文件、点击铅笔图标编辑，把改动提交或合并到 `main`。也可以从另一台电脑克隆本仓库，在本地编辑。
+在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，打开[本地预览](http://127.0.0.1:8000/)。检查两种语言和两种屏幕布局，测试合集、项目视频、搜索、文章演示及邮箱复制。
 
-从含 `index.html` 的仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，用浏览器打开 http://127.0.0.1:8000/ 预览。确认后，用 GitHub Desktop 提交改动并点击 **Push origin**，或通过 Git 提交并推送到 `main`。
-
-GitHub Pages 从 **main / (root)** 自动部署。可以在仓库的 **Actions** 查看部署进度，在 **Settings → Pages** 查看当前网址。日后请更新本仓库；旧站点的编辑不会同步到这里。
+将核对过的修改推送到 `main`。GitHub Pages 从 `main / (root)` 发布。可在 [Actions 中查看部署进度](https://github.com/KeitherJinn/KeitherJinn.github.io/actions)，然后用未登录的浏览器检查公网首页和直达链接。

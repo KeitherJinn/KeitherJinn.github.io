@@ -1,30 +1,128 @@
 const reel = 'https://youtu.be/40SFFLVlejY';
+const emailAddress = 'Daoming_Wang@outlook.com';
+window.noteDemos = {};
 const copy = {
-  en: {
-    nav:['Work','Blog','Experience'], occupation:'Game programmer / Software engineer',
-    intro:'I programmed three Unity games that shipped to arcades and co-developed a C++ 3D game engine. At VisionNav Robotics, I test navigation and scheduling changes for autonomous forklifts and tuggers.',
-    watch:'Watch the showreel', resume:'View experience', reel:'Gameplay showreel', work:'Selected work',
-    reelTitle:'Arcade gameplay showreel', reelPlay:'Play showreel', reelExternal:'Watch on YouTube',
-    reelManual:'Press Play in the video controls to start.', reelFailed:'The video could not be loaded. You can watch the showreel on YouTube.',
-    gameplayVideo:'Gameplay video', watchGameplay:'Watch gameplay', videoUnavailable:'The video could not be loaded. You can watch the showreel on YouTube below.',
-    search:'Search projects', filters:['All work','Games','Software'], none:'No matching projects. Try another search or category.',
-    notes:'Technical blog', history:'Experience & background', contact:'Get in touch', copy:'Copy email', copied:'Email copied', close:'Close ×',
-    details:'Project details', watchFull:'Watch the three-game reel on YouTube', photo:'Gameplay still from ',
-    workHistory:'Work experience', internships:'Internship experience', skills:'Technical skills', interests:'Beyond engineering',
-    education:'Education', note:'Project notes', open:'Read article', all:'Back to portfolio'
+  "en": {
+    "nav": [
+      "Overview",
+      "Shipped games",
+      "Experience",
+      "Education & skills",
+      "Engineering",
+      "Technical notes"
+    ],
+    "skip": "Skip to content",
+    "navigation": "Navigation",
+    "background": "Background",
+    "personal": "Personal Projects",
+    "intro": "I programmed three Unity games that shipped to arcades and co-developed a C++ game engine.",
+    "occupation": "Gameplay Programmer",
+    "watch": "Watch showreel",
+    "resume": "View experience",
+    "shipped": "Shipped games",
+    "still": "Gameplay still",
+    "engineering": "Engineering",
+    "featured": "Featured case study",
+    "physics": "C++  /  Collision detection",
+    "caseSummary": "Near a corner, two bounding boxes can overlap even when the shapes miss. In our 3D engine, I compare the squared distance to the closest point with the squared radius.",
+    "touch": "Contact",
+    "breakdown": "Read the breakdown",
+    "selected": "Selected projects",
+    "search": "Search all projects",
+    "filter": "Project category",
+    "filters": [
+      "All",
+      "Games",
+      "Software"
+    ],
+    "none": "No matching projects.",
+    "notes": "Technical notes",
+    "interactive": "Interactive example",
+    "recording": "Gameplay replay",
+    "history": "Experience",
+    "internships": "Internship experience",
+    "education": "Education",
+    "skills": "Skills",
+    "interests": "Beyond engineering",
+    "contact": "Get in touch",
+    "shortContact": "Contact",
+    "copy": "Copy email",
+    "shortCopy": "Copy",
+    "copied": "Copied",
+    "send": "Send email",
+    "top": "Back to top",
+    "close": "Close",
+    "details": "Project details",
+    "reelTitle": "Arcade gameplay showreel",
+    "reelPlay": "Play showreel",
+    "reelExternal": "Watch on YouTube",
+    "reelManual": "Press Play in the video controls to start.",
+    "reelFailed": "The video could not be loaded. You can watch the showreel on YouTube.",
+    "gameplayVideo": "Gameplay video",
+    "videoUnavailable": "The video could not be loaded. You can watch the showreel on YouTube below.",
+    "watchFull": "Watch the three-game reel on YouTube",
+    "photo": "Gameplay still from "
   },
-  zh: {
-    nav:['作品','博客','经历'], occupation:'游戏程序员 / 软件开发工程师',
-    intro:'我为三款已在线下机厅上线的 Unity 游戏开发了玩法系统，也参与开发过 C++ 3D 游戏引擎。在 VisionNav Robotics，我在工厂现场验证无人叉车和牵引车的导航与调度改进。',
-    watch:'观看实机合集', resume:'查看经历', reel:'实机作品集', work:'精选作品',
-    reelTitle:'机厅游戏实机合集', reelPlay:'播放实机合集', reelExternal:'在 YouTube 上观看',
-    reelManual:'请按播放器内的播放键开始观看。', reelFailed:'视频暂时无法加载，可在 YouTube 上观看实机合集。',
-    gameplayVideo:'实机视频', watchGameplay:'观看实机片段', videoUnavailable:'未能加载视频。你可以通过下方链接前往 YouTube 观看实机合集。',
-    search:'搜索项目', filters:['全部作品','游戏开发','软件工程'], none:'没有匹配的项目，请更换关键词或分类。',
-    notes:'技术博客', history:'经历与背景', contact:'联系我', copy:'复制邮箱', copied:'邮箱已复制', close:'关闭 ×',
-    details:'项目详情', watchFull:'前往 YouTube 观看三款游戏实机合集', photo:'实机画面 · ',
-    workHistory:'工作经历', internships:'实习经历', skills:'技术技能', interests:'其他经历',
-    education:'教育背景', note:'项目笔记', open:'阅读文章', all:'返回作品集'
+  "zh": {
+    "nav": [
+      "首页",
+      "上线游戏",
+      "工作与实习",
+      "教育与技能",
+      "工程项目",
+      "技术博客"
+    ],
+    "skip": "跳至正文",
+    "navigation": "网站导航",
+    "background": "经历与背景",
+    "personal": "个人开发",
+    "intro": "我负责了三款已上线街机游戏的 Unity 玩法开发，也参与自研了 C++ 游戏引擎。",
+    "occupation": "游戏玩法程序员",
+    "watch": "观看实机合集",
+    "resume": "查看经历",
+    "shipped": "已上线游戏",
+    "still": "实机画面",
+    "engineering": "工程项目",
+    "featured": "精选技术案例",
+    "physics": "C++  /  碰撞检测",
+    "caseSummary": "球体擦过盒角时，即使两个包围盒重叠，形状也可能没有接触。我在团队的 3D 引擎中找出盒子上离球心最近的点，比较距离平方与半径平方。",
+    "touch": "刚好接触",
+    "breakdown": "查看原理与演示",
+    "selected": "精选项目",
+    "search": "搜索全部项目",
+    "filter": "项目分类",
+    "filters": [
+      "全部",
+      "游戏",
+      "软件"
+    ],
+    "none": "没有匹配的项目。",
+    "notes": "技术博客",
+    "interactive": "交互示例",
+    "recording": "实机回放",
+    "history": "工作经历",
+    "internships": "实习经历",
+    "education": "教育背景",
+    "skills": "专业技能",
+    "interests": "其他经历",
+    "contact": "联系我",
+    "shortContact": "联系我",
+    "copy": "复制邮箱",
+    "shortCopy": "复制",
+    "copied": "已复制",
+    "send": "发送邮件",
+    "top": "返回顶部",
+    "close": "关闭",
+    "details": "项目详情",
+    "reelTitle": "机厅游戏实机合集",
+    "reelPlay": "播放实机合集",
+    "reelExternal": "在 YouTube 上观看",
+    "reelManual": "请按播放器内的播放键开始观看。",
+    "reelFailed": "视频暂时无法加载，可在 YouTube 上观看实机合集。",
+    "gameplayVideo": "实机视频",
+    "videoUnavailable": "未能加载视频。你可以通过下方链接前往 YouTube 观看实机合集。",
+    "watchFull": "前往 YouTube 观看三款游戏实机合集",
+    "photo": "实机画面 · "
   }
 };
 const projects = [
@@ -769,6 +867,7 @@ const notes = [
   }
 ];
 
+// Each line is a visible résumé bullet. Keep related facts together in both languages.
 const workRoles = [
   [
     "2026.07 –",
@@ -778,12 +877,11 @@ const workRoles = [
       "项目工程师"
     ],
     [
-      "Analyzed how autonomous forklifts and tuggers navigated and scheduled tasks during factory deployments in Detroit. Proposed changes to the R&D team and tested successive updates on site. Task execution times fell by 25–65% during deployment.\n\nCoordinated U.S. factory operations, maintenance and management with R&D and engineering teams in China. Trained operators and provided on-site guidance for storage-location updates and robot fault recovery, correcting errors and resetting the system in exceptional cases. Promoted to grade P1.2 within one month, compared with the usual three to six months.",
-      "在底特律工厂部署无人叉车和牵引车期间，分析车辆导航与任务调度，向研发团队提出改进建议，并在现场逐版验证。部署期间，任务执行耗时缩短了 25%–65%。\n\n协调美国工厂的运营、维护和管理人员与中国研发团队，把现场需求转化为工程反馈。通过操作培训、现场指导与及时纠错，处理库位更新和机器人故障恢复中的人机交互问题，必要时执行系统重置。入职一个月内晋升至 P1.2 职级，常规晋升周期为三至六个月。"
+      "Analyze navigation and task scheduling for autonomous forklifts and tuggers during factory deployments in Detroit. Propose changes to R&D and test each update on site.\nTask execution times fell by 25–65% across the deployment cases I tested.\nCoordinate U.S. operations, maintenance and management teams with engineering and R&D teams in China. Translate on-site issues into changes the teams can test.\nTrain operators on storage-location updates and robot fault recovery. Correct errors and reset the system when exceptional cases require it.\nEarned a promotion to grade P1.2 within one month. The usual timeline is three to six months.",
+      "在底特律工厂部署无人叉车与牵引车，分析车辆导航和任务调度，向研发团队提出改进建议并逐版验证。\n部署期间，所验证任务的执行耗时缩短了 25%–65%。\n协调美国工厂的运营、维护及管理团队与中国研发和工程团队，将现场问题转化为可以验证的改进需求。\n培训操作人员更新库位、恢复机器人故障。在异常情况下进行现场纠错与系统重置。\n入职一个月内晋升至 P1.2 职级，常规晋升周期为三至六个月。"
     ]
   ]
 ];
-
 const internshipRoles = [
   [
     "2023.08–2023.09",
@@ -793,8 +891,8 @@ const internshipRoles = [
       "研究助理"
     ],
     [
-      "Built and optimized a Unity scene creation tool in Shenzhen using an open-source LLM integration. Users populated scenes with existing prefabs through natural-language commands. Users could specify object counts and placement bounds. The integration exposed the scene hierarchy and tools for instantiating and transforming prefabs. Its object-creation interface generated 100+ scene objects within 0.25 seconds.\n\nIntegrated an LLM-powered NPC interaction system into a Unity RPG. Character profiles and story context could be edited in-game. NPCs responded in character to free-form player input, issued and advanced quests, and granted rewards based on player actions and quest conditions.",
-      "在深圳实习期间，基于开源的 Unity 大语言模型集成开发并优化场景创建工具。用户可以用自然语言指定物体数量和摆放范围。工具向模型提供场景层级信息，并支持实例化现有预制体和调整物体变换。物体创建接口可在 0.25 秒内生成 100 个以上的场景物体。\n\n为一款 Unity RPG 接入大语言模型驱动的 NPC 交互系统，支持在游戏中配置角色设定和剧情背景。NPC 能以角色身份回应玩家自由输入的内容，并根据玩家行为和任务条件派发任务、推进任务进度及发放奖励。"
+      "Built and optimized a Unity scene creation tool at Tencent in Shenzhen using an open-source LLM integration. Users could specify a prefab, a count and placement bounds in natural language.\nExposed the scene hierarchy and added tools to instantiate and transform prefabs. The object-creation step generated 100+ scene objects within 0.25 seconds.\nIntegrated LLM-powered NPC interactions into a Unity RPG. Designers could edit character profiles and story context in the game.\nConnected free-form dialogue to quest logic. NPCs responded in character, issued and advanced quests, and granted rewards based on player actions and quest conditions.",
+      "在腾讯深圳团队基于开源大语言模型集成开发并优化 Unity 场景创建工具，支持用自然语言指定预制体、物体数量和放置范围。\n向模型提供场景层级信息，支持实例化预制体和调整物体变换。物体创建接口可在 0.25 秒内生成 100 个以上的场景物体。\n为 Unity RPG 接入大语言模型驱动的 NPC 交互系统，支持在游戏内编辑角色设定与剧情背景。\n将自由对话与任务逻辑结合，NPC 以角色身份回应玩家输入，根据玩家行为和任务条件派发任务、推进进度并发放奖励。"
     ]
   ],
   [
@@ -805,8 +903,8 @@ const internshipRoles = [
       "游戏开发工程师"
     ],
     [
-      "Programmed the complete gameplay systems for a 3D spaceship shooter, a party game and a multiplayer roguelike. All three Unity games shipped to arcades. Implemented three distinct combat systems, controller support for up to four local players, selectable ship modules and weapons, character state machines, enemy spawning and a three-choice upgrade shop.\n\nDesigned mechanics and levels for five shipped titles, working with programmers, artists and designers. Across more than five projects, tested functionality, playtested level difficulty and checked edge cases in map exploration and gameplay.",
-      "在杭州实习期间，为三款已在线下机厅上线的 Unity 游戏编写完整的玩法系统与程序逻辑，类型分别为 3D 飞船射击、派对游戏和多人 Roguelike。实现三套战斗系统、最多四人的本地手柄操作、飞船模块与武器选择、角色状态机、敌人生成和三选一升级商店。\n\n与程序、美术和策划合作，为五款已上线游戏设计玩法机制与关卡。在超过五个项目中进行功能测试和难度试玩，检查地图探索与玩法中的边界情况。"
+      "Programmed all gameplay systems for three Unity games that shipped to arcades. The titles included a 3D flight shooter, a party game and a multiplayer roguelike.\nBuilt three distinct combat systems, character state machines, enemy spawning and controller support for up to four local players.\nImplemented ship customization with selectable modules and weapons. Designed recoil-based movement and built a shop with three upgrade choices.\nWorked with programmers, artists and designers on mechanics and levels for five shipped titles. Tested functionality, level difficulty and map exploration edge cases across more than five projects.",
+      "为三款已在机厅上线的 Unity 游戏编写完整玩法系统与程序逻辑，涵盖 3D 飞船射击、派对对战和多人 Roguelike。\n实现三套不同的战斗系统、角色状态机、敌人生成，以及最多四人的本地手柄输入。\n实现飞船模块和武器选择，设计后坐力移动玩法，并开发三选一升级商店。\n与程序、美术及策划合作，为五款已上线游戏设计玩法机制和关卡。在超过五个项目中进行功能测试、难度试玩和地图探索边界检查。"
     ]
   ],
   [
@@ -817,12 +915,11 @@ const internshipRoles = [
       "信息技术教师"
     ],
     [
-      "Taught computer science fundamentals and introductory C programming to 100+ students across two high school classes in Xi’an. Developed course materials and assignments. Organized a school C programming competition for 50+ participants, coordinating the venue, selecting problems and setting scoring criteria.",
-      "在西安交通大学附属中学，为两个班共 100 余名高中生讲授计算机基础与 C 语言入门，编写课程材料和作业。组织了 50 余人参加的校内 C 语言编程竞赛，负责场地协调、选题和评分标准制定。"
+      "Taught computer science fundamentals and introductory C programming to 100+ students across two high school classes in Xi’an. Developed course materials and assignments.\nOrganized a school C programming competition for 50+ participants. Selected problems, defined scoring criteria and coordinated the venue.",
+      "在西安为两个高中班级的 100 余名学生讲授计算机基础和 C 语言入门，编写教学材料并设计作业。\n组织了 50 余人参加的校内 C 语言编程竞赛，负责选题、评分标准制定和场地协调。"
     ]
   ]
 ];
-
 const roleCompaniesZh = {
   "VisionNav Robotics": "VisionNav Robotics",
   "LiquidMeow Games": "LiquidMeow Games",
@@ -928,3 +1025,24 @@ const interests = [
     ]
   }
 ];
+
+// New items without custom teasers automatically fall back to their original descriptions.
+const gamePreviews = {
+  starsea: ['00:21', 'Choose ship modules and weapons, dodge missiles and time your shield.', '配置机体与武器，躲避导弹，把握开盾时机。'],
+  fruit: ['00:33', 'Fight through portals, rotating blades and pressure-triggered flame traps.', '穿过传送门、躲避旋转刀臂，踩下按钮启动喷火机关。'],
+  zero: ['00:28', 'Use recoil to move and spend rewards on one of three upgrades.', '利用射击后坐力移动，在商店里三选一升级。']
+};
+
+// Recent gameplay work comes first. Other engineering projects follow by recency.
+const projectHighlights = {
+  siege: ['cap', 'Siegebreaker: Warlords', 'Siegebreaker: Warlords', 'I built 10+ gameplay object types, four Lua systems, a UI manager and 3D audio.', '实现 10 余种玩法对象、四套 Lua 系统、UI 管理器和 3D 空间音频。'],
+  switch: ['switch', 'Nintendo Switch', 'Nintendo Switch 游戏开发', 'I built a shared state machine for characters and projectiles. A teammate reused it for menus.', '为角色和投射物实现通用状态机，队友也将它复用于菜单。'],
+  engines: ['cube', 'Custom game engines', '自研游戏引擎', 'I implemented 3D collision detection and built a separate 2D rhythm engine.', '参与实现 3D 碰撞检测，独立开发 2D 音游引擎。'],
+  local: ['code', 'Local AI & app development', '本地模型与应用开发', 'I compared four local language models and built Android and Windows apps with AI assistance.', '评测四个本地语言模型，借助 AI 开发 Android 和 Windows 应用。'],
+  planning: ['path', 'Vehicle path planning', '车辆路径规划', 'I built a simulator with 50+ routes and 20+ moving obstacles to test path planners.', '开发包含 50 多条可选路线和 20 多个动态障碍物的仿真环境，测试路径规划算法。']
+};
+const featuredNotes = {
+  'state-machine': ['dash.svg','State machines','状态机','In our Switch game, I kept an active dash from restarting when the player held the button.', '我在 Switch 游戏中避免了长按按键反复触发冲刺、重置计时的问题。'],
+  'fmod-playback': ['cue-order.svg','Game audio','游戏音频','In Siegebreaker, I kept FMOD cues in sequence even when the second sound loaded first.', '在 Siegebreaker 中，即使第二个音效先加载完成，我也确保 FMOD 按预期顺序播放。'],
+  feedback: ['trap.jpg','Gameplay feedback','玩法反馈','In Fruit Shadow Duel, a player steps on a switch. Flames fire, the score changes and the character respawns.', '《水果影武决》中，角色踩下按钮、火焰展开、分数改变，随后角色重生。']
+};

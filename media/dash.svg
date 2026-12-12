@@ -1,0 +1,22 @@
+<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="g0" width="17" height="17" patternUnits="userSpaceOnUse">
+<path d="M0 17V0H17" fill="none" stroke="#9abac2" stroke-opacity=".15"/>
+</pattern>
+</defs>
+<rect width="360" height="150" fill="#13252b"/>
+<rect width="360" height="150" fill="url(#g0)"/>
+<g fill="none" stroke="#9eccc8" stroke-width="1.5">
+<path d="M87 75H127l-6-5m6 5-6 5M234 75H274l-6-5m6 5-6 5"/>
+<path d="M166 55C115 5 250 5 193 55m10-2-10 2 2-10" stroke="#d7fc6b"/>
+<rect x="14" y="57" width="72" height="36" rx="6"/>
+<rect x="128" y="55" width="105" height="40" rx="5" fill="#d7fc6b" stroke="#d7fc6b"/>
+<rect x="275" y="57" width="72" height="36" rx="6"/>
+</g>
+<g fill="#d5e6e3" font-family="Consolas, monospace" font-size="13" font-weight="600" text-anchor="middle">
+<text x="50" y="80">IDLE</text>
+<text x="180" y="80" fill="#131b18">DASH</text>
+<text x="311" y="80">IDLE</text>
+<text x="180" y="126" fill="#d7fc6b" font-size="12">Hold input · One impulse</text>
+</g>
+</svg>

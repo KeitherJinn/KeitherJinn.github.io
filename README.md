@@ -1,25 +1,34 @@
-# Daoming Wang · Game Programming & Software Engineering
+# Daoming Wang · Gameplay Programming & Software Engineering
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Visit the portfolio](https://keitherjinn.github.io/) · [Read the technical blog](https://keitherjinn.github.io/#notes)
+[Open the portfolio](https://keitherjinn.github.io/) · [Watch the 82-second showreel](https://keitherjinn.github.io/#showreel) · [Read the technical notes](https://keitherjinn.github.io/#notes)
 
-GitHub Pages serves the static files in this repository directly. There is no build step. Visitors whose preferred browser language is Chinese see the Chinese version. All other languages default to English. Visitors can switch languages on the site.
+At LiquidMeow Games, I programmed three Unity games that shipped to arcades. I also co-developed a C++ 3D game engine. This portfolio brings together gameplay footage, engineering projects and interactive examples of the problems I worked on.
 
-## Update content
+## Explore the portfolio
 
-- Edit **projects, blog posts, experience and bilingual text** in `content.js`. To add a project or post, copy a similar entry in `projects` or `notes`, give it a unique `id` and fill in both languages. Keep an existing entry’s `id` so links to it continue to work.
-- Store **gameplay screenshots** in `media/` and set each filename in the corresponding project. To replace a screenshot in place, keep its filename.
-- Edit `style.css` for **layout**, `app.js` for interactions and `index.html` for page structure.
-- Store **individual gameplay videos** in `media/`. In the project’s entry in `content.js`, set `video` to the MP4 filename and `image` to the poster shown before playback.
-- The **homepage showreel** plays a 1080p MP4. To replace it, upload the video as a GitHub Release asset, then set `data-src` on `#reel-player` in `index.html` to the new asset’s download URL.
-- The **YouTube link** appears on the homepage and in the relevant project details. To change its destination, update the links in `index.html` and the `reel` value at the top of `content.js`.
-- Update `README.md` and `README.zh-CN.md` in the **same change**. Keep examples, links and steps consistent in both versions.
+| Section | What to look for |
+| --- | --- |
+| [Shipped games](https://keitherjinn.github.io/#work) | Watch [Starsea Combat](https://keitherjinn.github.io/#project/starsea), [Fruit Shadow Duel](https://keitherjinn.github.io/#project/fruit) and [Zero-G Shooter](https://keitherjinn.github.io/#project/zero) individually. |
+| [Experience](https://keitherjinn.github.io/#resume) | Read the full work and internship entries, starting with VisionNav Robotics and Tencent. [Education and skills](https://keitherjinn.github.io/#skills) are on the same page. |
+| [Engineering](https://keitherjinn.github.io/#engineering) | Browse the RTS, Nintendo Switch projects, custom engines and software tools. Search across all eight projects in English or Chinese. |
+| [Technical notes](https://keitherjinn.github.io/#notes) | Open nine articles with interactive examples or gameplay footage. Change the [sphere radius](https://keitherjinn.github.io/#post/physics-system), test a [repeated dash request](https://keitherjinn.github.io/#post/state-machine) or step through a [flame trap](https://keitherjinn.github.io/#post/feedback). |
+
+The site works on desktop and mobile without a sign-in. It uses the browser’s preferred language for the first visit, defaults to English for non-Chinese locales and remembers the visitor’s language choice. The [contact section](https://keitherjinn.github.io/#contact) offers a hiring email address. Experience is available directly on the page without downloading a résumé.
+
+## Maintain the site
+
+GitHub Pages serves the static files in this repository. No build step is required.
+
+- **Content and order.** Edit `content.js`. Keep the same project and article IDs to preserve shared links. Fill in both languages for new entries. Use `\n` to separate experience bullets. The order of `projectHighlights` sets the engineering list. Shipped games also appear in search results.
+- **Layout and interactions.** Edit `index.html`, `style.css` and `app.js`. The site uses local icons in `icons.js` and fonts in `fonts/` with their license files. When changing a versioned script or stylesheet, update its query string in `index.html`.
+- **Technical examples.** Register demos by article ID in `demo-game.js` or `demo-tools.js` and style them in the matching CSS file. The collision article leads the blog. The flame-trap replay uses timestamps from the Fruit Shadow Duel clip in `app.js`. Recheck them after editing that clip.
+- **Media.** Keep project screenshots and videos in `media/`. Set `image` and `video` on the project in `content.js`. For a new showreel, upload the 1080p MP4 to a GitHub Release and set `data-src` on `#reel-player` in `index.html`. Keep the YouTube fallback links in `index.html` and `reel` in `content.js` in sync.
+- **Documentation.** Update `README.md` and `README.zh-CN.md` together, including language switches, links and examples.
 
 ## Preview and publish
 
-For small edits, open the file on GitHub, click the pencil icon and commit or merge the change into `main`. You can also clone the repository on another computer and edit it locally.
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open [the local preview](http://127.0.0.1:8000/). Check both languages and screen sizes. Test the showreel, project videos, search, article controls and email copy button.
 
-From the repository root, where `index.html` lives, run `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/ in your browser. After checking the preview, commit the change in GitHub Desktop and click **Push origin**, or commit and push to `main` with Git.
-
-GitHub Pages deploys automatically from **main / (root)**. Open **Actions** in the repository to follow a deployment and **Settings → Pages** to find the current site URL. Make future edits in this repository. Edits to the previous site do not sync here.
+Push the reviewed changes to `main`. GitHub Pages publishes from `main / (root)`. Follow the [deployment in Actions](https://github.com/KeitherJinn/KeitherJinn.github.io/actions) and verify the public homepage and direct links in a signed-out browser.
