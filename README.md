@@ -6,6 +6,20 @@
 
 At LiquidMeow Games, I programmed three Unity games that shipped to arcades. I also co-developed a C++ 3D game engine. This portfolio brings together gameplay footage, engineering projects and interactive examples of the problems I worked on.
 
+## How two systems evolved
+
+### [From arcade characters to a shared state machine](https://keitherjinn.github.io/#post/state-machine)
+
+I built a character state machine during my internship at LiquidMeow Games. For our [Nintendo Switch shooter](https://keitherjinn.github.io/#project/switch), I separated the transition rules from character behavior so projectiles could use the same code. A teammate then reused it for the pause and settings menus.
+
+Try requesting a second dash while the first is active. The impulse count stays at one. Request an unknown state and the player keeps temporary protection until the dash ends.
+
+### [From engine menus to controller navigation](https://keitherjinn.github.io/#post/ui-system)
+
+I built menus and settings with ImGui in a [custom 3D engine](https://keitherjinn.github.io/#project/engines). That work informed how I designed the ship configuration screens and upgrade shop in our Unity arcade games. Later, in [Siegebreaker: Warlords](https://keitherjinn.github.io/#project/siege), I built reusable UI components and defined the layout and focus links in JSON.
+
+In the three-card demo, move from B to C and confirm. Reopen the menu to check that focus returns to B.
+
 ## Explore the portfolio
 
 | Section | What to look for |
@@ -23,6 +37,7 @@ GitHub Pages serves the static files in this repository. No build step is requir
 
 - **Content and order.** Edit `content.js`. Keep the same project and article IDs to preserve shared links. Fill in both languages for new entries. Use `\n` to separate experience bullets. The order of `projectHighlights` sets the engineering list. Shipped games also appear in search results.
 - **Layout and interactions.** Edit `index.html`, `style.css` and `app.js`. The site uses local icons in `icons.js` and fonts in `fonts/` with their license files. When changing a versioned script or stylesheet, update its query string in `index.html`.
+- **System timelines and links.** In `content.js`, each `evolution` entry has a period and bilingual title and description. Use `linkLabel` for the short link text. Reference the article IDs in the project’s `relatedNotes` list or the fifth field of an internship entry.
 - **Technical examples.** Register demos by article ID in `demo-game.js` or `demo-tools.js` and style them in the matching CSS file. The collision article leads the blog. The flame-trap replay uses timestamps from the Fruit Shadow Duel clip in `app.js`. Recheck them after editing that clip.
 - **Media.** Keep project screenshots and videos in `media/`. Set `image` and `video` on the project in `content.js`. For a new showreel, upload the 1080p MP4 to a GitHub Release and set `data-src` on `#reel-player` in `index.html`. Keep the YouTube fallback links in `index.html` and `reel` in `content.js` in sync.
 - **Documentation.** Update `README.md` and `README.zh-CN.md` together, including language switches, links and examples.

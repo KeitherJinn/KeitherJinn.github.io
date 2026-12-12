@@ -278,6 +278,7 @@ const projects = [
   },
   {
     "id": "switch",
+    "relatedNotes": ["state-machine"],
     "group": 1,
     "tech": "Unity · C++ · Nintendo Switch",
     "title": [
@@ -303,11 +304,15 @@ const projects = [
     ],
     "body": [
       [
-        "I led gameplay programming for the shooter, implementing combat, enemy spawning and object cleanup. I independently built the state-machine core used by characters and projectiles. A teammate reused it for the menus. On Switch hardware, the frame rate would sometimes drop to 5–10 FPS. I fixed those drops by adjusting a Unity setting.",
+        "I led gameplay programming for our third-person shooter, building the combat, enemy spawning and object cleanup systems.",
+        "I adapted the character state machine I built during my LiquidMeow Games internship for our Switch game. I separated the transition logic from character behavior so projectiles could use it too. A teammate then used the same code for the pause and settings menus.",
+        "On Switch hardware, I fixed occasional drops to 5–10 FPS by adjusting a Unity setting.",
         "I also developed two Unity games, a sumo game with controller support for up to four local players and a pachinko-style arcade game. I built four C++ demos to validate audio, touch input, joystick input and gyroscope functionality on the console."
       ],
       [
-        "我主导射击项目的玩法编程，实现了战斗、敌人生成与对象清理。角色和子弹使用的通用状态机核心由我独立实现，负责菜单的队友也复用了这套核心。游戏在 Switch 实机上曾掉至 5–10 FPS，我通过调整一项 Unity 设置修复了这个问题。",
+        "我主导第三人称射击游戏的玩法编程，负责战斗、敌人生成与对象清理。",
+        "在 LiquidMeow Games 实习时，我为街机游戏开发了角色状态机。到了 Switch 项目，我把其中的状态切换逻辑提炼成通用模块，先用于角色和投射物。随后，队友也用我写的这套代码实现了暂停和设置菜单。",
+        "Switch 实机上偶尔会掉到 5–10 FPS，我通过调整一项 Unity 设置修复了这个问题。",
         "我还用 Unity 开发了支持最多四人同机手柄对战的相扑游戏，以及一款弹珠街机游戏。此外，我编写了四个 C++ 演示程序，在主机上验证音频、触摸、摇杆和陀螺仪功能。"
       ]
     ]
@@ -573,6 +578,24 @@ const notes = [
   },
   {
     "id": "state-machine",
+    "linkLabel": ["Explore the state machine", "查看状态机演进与演示"],
+    "evolution": [
+      {
+        "period": "2025",
+        "title": ["LiquidMeow Games", "LiquidMeow Games 实习"],
+        "text": ["During my internship, I built a state machine for the characters in our arcade games.", "我为街机游戏开发了角色状态机，管理角色在不同行为之间的切换。"]
+      },
+      {
+        "period": "2026",
+        "title": ["Nintendo Switch", "Nintendo Switch 项目"],
+        "text": ["I separated the rules for changing states from character behavior so projectiles could use the same code.", "我把状态切换规则从角色行为中提取出来，让投射物也能复用同一套逻辑。"]
+      },
+      {
+        "period": "2026",
+        "title": ["Menu navigation", "队友复用于菜单"],
+        "text": ["A teammate used the same state machine for menus. Each screen, including pause and settings, became a state.", "队友用这套状态机管理菜单，把暂停、设置等界面分别注册为状态。"]
+      }
+    ],
     "title": [
       "What happens when a dash is requested twice?",
       "连续两次请求冲刺，状态机该怎么做？"
@@ -584,8 +607,8 @@ const notes = [
     "body": [
       [
         [
-          "One state machine for characters, projectiles and menus",
-          "I independently implemented the generic state machine for our Nintendo Switch shooter. I reused it for characters and projectiles. A teammate then used my code to implement the game menus, with screens such as pause and settings as states.\n\nEach user of the state machine registers its own states with enum keys. An enemy can chase or attack, while a player can dash or take damage. The core handles the same sequence for all of them: look up the requested state, exit the current one, set the new state and run its entry action."
+          "What a dash and a pause menu share",
+          "A dash changes the player’s velocity. Opening a menu changes the active screen. I kept those actions in the individual states and gave the Switch game one shared way to move between them.\n\nEach system registers its own states using enum keys. The code I wrote looks up the destination first. For a valid change, it exits the current state, sets the new one and runs its entry action. That let my teammate define menu behavior without writing another transition system."
         ],
         [
           "Entering a dash has a cost",
@@ -596,14 +619,14 @@ const notes = [
           "Registration rejects a null state and detects duplicate keys. A transition also checks that the destination exists before calling the old state’s exit action. The ordering matters for the dash example. If a request for a valid but unregistered key caused the dash to exit first, its cleanup would change the character even though the transition could never finish."
         ],
         [
-          "A short trace worth checking",
-          "For a focused check, record entry and exit events while holding dash across several frames and then letting the timer expire. Expect one entry, one exit and a return to idle. Exercise the same trace with an unknown destination in a small harness, and verify that the active state and its temporary effects remain intact after the rejected request."
+          "Check the transition in the demo",
+          "Select “Dash again” while the first dash is active. The impulse count stays at one. Try “Unknown key” and the player keeps temporary protection. Select “Expire timer” to return to idle, then start another dash. Only that new dash brings the count to two."
         ]
       ],
       [
         [
-          "角色、子弹和菜单如何复用同一套状态机",
-          "我为团队的 Nintendo Switch 射击游戏独立实现了通用状态机，并将它复用于角色和子弹。另一位队友直接调用我写的状态机代码，把暂停、设置等菜单界面接入同一套切换流程。\n\n每个使用方用自己的枚举值注册状态。敌人可以在追逐与攻击间切换，玩家则有冲刺和受伤等状态。核心负责统一的执行顺序：先找到请求的状态，再退出当前状态、设置新状态，最后执行新状态的进入动作。"
+          "冲刺和暂停菜单共用了什么？",
+          "冲刺会改变角色速度，打开菜单会切换当前界面。我把这些动作留在各自的状态中，在 Switch 项目里独立实现了一套通用的状态切换逻辑。\n\n每个系统用自己的枚举值注册状态。切换时，先查找目标状态。确认可以切换后，再退出当前状态、设置新状态，最后执行进入动作。队友只需定义各个菜单界面的行为，就能沿用这套切换流程。"
         ],
         [
           "进入冲刺时会发生什么",
@@ -614,8 +637,8 @@ const notes = [
           "注册阶段会检查空状态和重复键。切换时要先确认目标存在，再退出原状态。以冲刺为例，如果请求了一个尚未注册的状态，却先清除了冲刺的速度和免伤标记，切换即使失败，角色也已经被改变。把查找放在前面，就能在原状态仍完好时发现配置错误。"
         ],
         [
-          "用一段短记录检查时序",
-          "可以记录进入和退出事件，让冲刺输入持续数帧，再等计时结束。预期只进入一次、退出一次，最终回到待机。另一个值得验证的场景是在测试环境里请求一个未注册的状态，然后检查原状态和它的临时效果是否仍然有效。"
+          "在演示里检查切换顺序",
+          "冲刺期间点「再次冲刺」，累计冲量次数仍为 1。再点「未注册状态」，角色依然免伤。点「计时结束」回到待机，然后点「下次冲刺」，这时累计冲量次数才会变成 2。"
         ]
       ]
     ]
@@ -671,6 +694,24 @@ const notes = [
   },
   {
     "id": "ui-system",
+    "linkLabel": ["Explore UI navigation", "查看 UI 演进与演示"],
+    "evolution": [
+      {
+        "period": "2024–2025",
+        "title": ["Custom 3D engine", "自研 3D 引擎"],
+        "text": ["I built nested menus and global settings with ImGui, working out how players would navigate between screens.", "我用 ImGui 开发分级菜单和全局设置，梳理玩家在不同界面之间的操作路径。"]
+      },
+      {
+        "period": "2025",
+        "title": ["LiquidMeow Games", "LiquidMeow Games 实习"],
+        "text": ["I drew on that menu design when building ship customization and the upgrade shop for Unity arcade games.", "我把引擎项目中设计菜单的经验用于 Unity 街机游戏的飞船配置和升级商店。"]
+      },
+      {
+        "period": "2025–2026",
+        "title": ["Siegebreaker: Warlords", "Siegebreaker: Warlords"],
+        "text": ["I built reusable UI components for our RTS and defined the layout and focus links in JSON.", "我为团队的即时战略游戏开发了可复用的 UI 组件，用 JSON 配置布局与焦点移动路径。"]
+      }
+    ],
     "title": [
       "Three upgrade cards and a single focus",
       "三张升级卡，焦点该落在哪一张？"
@@ -682,8 +723,8 @@ const notes = [
     "body": [
       [
         [
-          "A layout describes how to play a menu",
-          "In my C++ engine work, I built reusable UI components and a manager with layouts defined in JSON. A concrete example from our RTS is the three-card upgrade menu. A screenshot tells you the cards sit side by side. Someone using directional input also needs to know which card starts focused, where left and right lead, and how the selected card looks before they confirm."
+          "Which card will the player confirm?",
+          "In the arcade shop, players needed to see which upgrade they were about to buy. In Siegebreaker, I made that choice explicit in the layout. My UI manager reads the starting focus and the direction links for each button from JSON. The demo above models the three-card upgrade menu from that RTS."
         ],
         [
           "The middle card knows its neighbors",
@@ -694,14 +735,14 @@ const notes = [
           "Explicit navigation makes a three-card row predictable. It also means that moving a card in the layout does not automatically update its navigation links. Imagine swapping the first and second cards visually while leaving their links untouched. Pressing right could select an item that now sits to the left. Both the visual order and the focus graph belong in a layout review."
         ],
         [
-          "Walk it with a single input device",
-          "A quick acceptance check is to open the menu using directional input alone, identify the initially highlighted card, move left, move back to center and then visit the right card. At each step, the highlighted artwork and the option that would be confirmed should agree. Repeat after closing and reopening the menu to catch focus that still refers to the previous instance."
+          "Check the highlight against the selection",
+          "In the demo, start on B, move left to A, then right twice to C. Select “Confirm” and check that the result matches the highlighted card. Select “Reopen” and the focus returns to B. This last step catches menus that keep a selection from the previous visit."
         ]
       ],
       [
         [
-          "一张静态界面图交代不了的操作",
-          "在 C++ 引擎项目中，我实现了可复用 UI 组件与管理器，并用 JSON 配置布局。团队 RTS 里的三张升级卡是个例子：截图能看到三张卡横向排列，但用方向键操作的玩家还需要知道，打开时选中哪一张、左右各能走到哪里、确认前如何辨认当前选项。"
+          "按下确认，玩家会选中哪张卡？",
+          "在街机游戏的商店里，玩家需要看清即将购买的升级项。后来开发 Siegebreaker 时，我把默认焦点和每个按钮的方向链接写进 JSON 布局，由我编写的 UI 管理器读取。上方演示还原的是这款即时战略游戏的三卡升级菜单。"
         ],
         [
           "中间那张卡有两个邻居",
@@ -712,8 +753,8 @@ const notes = [
           "显式指定邻居，能让这组三卡菜单的焦点移动变得可预测。它也带来一项维护工作：移动卡片坐标不会自动修改邻接关系。假设在画面中对调第一张和第二张卡，但保留原有方向链接，按右就可能跳到视觉上靠左的选项。评审布局时，需要一起检查画面次序和焦点路径。"
         ],
         [
-          "只靠方向输入走一遍",
-          "可以只用方向输入打开菜单，先辨认默认选项，再向左、返回中间、走到右侧。每一步都核对画面高亮与确认操作将选中的内容是否一致。最后关闭并重新打开菜单，观察焦点是否重新落在预期位置。这能验证布局改动有没有留下指向上一次菜单的焦点。"
+          "核对高亮与确认结果",
+          "在演示中从 B 卡开始，向左移到 A，再向右两次到 C。点「确认」，核对结果是否与高亮的卡片一致。再点「重新打开」，焦点应回到 B。这一步能检查菜单是否错误地保留了上次的选择。"
         ]
       ]
     ]
@@ -903,9 +944,10 @@ const internshipRoles = [
       "游戏开发工程师"
     ],
     [
-      "Programmed all gameplay systems for three Unity games that shipped to arcades. The titles included a 3D flight shooter, a party game and a multiplayer roguelike.\nBuilt three distinct combat systems, character state machines, enemy spawning and controller support for up to four local players.\nImplemented ship customization with selectable modules and weapons. Designed recoil-based movement and built a shop with three upgrade choices.\nWorked with programmers, artists and designers on mechanics and levels for five shipped titles. Tested functionality, level difficulty and map exploration edge cases across more than five projects.",
-      "为三款已在机厅上线的 Unity 游戏编写完整玩法系统与程序逻辑，涵盖 3D 飞船射击、派对对战和多人 Roguelike。\n实现三套不同的战斗系统、角色状态机、敌人生成，以及最多四人的本地手柄输入。\n实现飞船模块和武器选择，设计后坐力移动玩法，并开发三选一升级商店。\n与程序、美术及策划合作，为五款已上线游戏设计玩法机制和关卡。在超过五个项目中进行功能测试、难度试玩和地图探索边界检查。"
-    ]
+      "Programmed all gameplay systems for three Unity games that shipped to arcades. The titles included a 3D flight shooter, a party game and a multiplayer roguelike.\nBuilt three combat systems, enemy spawning and controller support for up to four local players. Designed recoil-based movement for Zero-G Shooter.\nDrew on my UI work in a custom 3D engine to build module and weapon selection in Starsea Combat and the three-choice upgrade shop in Zero-G Shooter.\nBuilt a character state machine that I later generalized for a Nintendo Switch project. A teammate reused it for menus.\nWorked with programmers, artists and designers on mechanics and levels for five shipped titles. Tested functionality, level difficulty and map exploration edge cases across more than five projects.",
+      "为三款已在机厅上线的 Unity 游戏编写完整玩法系统与程序逻辑，涵盖 3D 飞船射击、派对对战和多人 Roguelike。\n实现三套战斗系统、敌人生成和最多四人的本地手柄输入，为《失重射击》设计后坐力移动玩法。\n借鉴自研 3D 引擎的菜单设计经验，开发《星海空战》的飞船模块与武器选择界面，以及《失重射击》的三选一升级商店。\n开发角色状态机，后来将它改进为 Nintendo Switch 项目中角色、投射物和菜单共用的通用模块。\n与程序、美术及策划合作，为五款已上线游戏设计玩法机制和关卡。在超过五个项目中进行功能测试、难度试玩和地图探索边界检查。"
+    ],
+    ["ui-system", "state-machine"]
   ],
   [
     "2023.10–2023.11",
@@ -1036,7 +1078,7 @@ const gamePreviews = {
 // Recent gameplay work comes first. Other engineering projects follow by recency.
 const projectHighlights = {
   siege: ['cap', 'Siegebreaker: Warlords', 'Siegebreaker: Warlords', 'I built 10+ gameplay object types, four Lua systems, a UI manager and 3D audio.', '实现 10 余种玩法对象、四套 Lua 系统、UI 管理器和 3D 空间音频。'],
-  switch: ['switch', 'Nintendo Switch', 'Nintendo Switch 游戏开发', 'I built a shared state machine for characters and projectiles. A teammate reused it for menus.', '为角色和投射物实现通用状态机，队友也将它复用于菜单。'],
+  switch: ['switch', 'Nintendo Switch', 'Nintendo Switch 游戏开发', 'I generalized my arcade state machine for characters and projectiles. A teammate reused it for menus.', '把街机角色状态机改进为角色与投射物共用的模块，队友也将它复用于菜单。'],
   engines: ['cube', 'Custom game engines', '自研游戏引擎', 'I implemented 3D collision detection and built a separate 2D rhythm engine.', '参与实现 3D 碰撞检测，独立开发 2D 音游引擎。'],
   local: ['code', 'Local AI & app development', '本地模型与应用开发', 'I compared four local language models and built Android and Windows apps with AI assistance.', '评测四个本地语言模型，借助 AI 开发 Android 和 Windows 应用。'],
   planning: ['path', 'Vehicle path planning', '车辆路径规划', 'I built a simulator with 50+ routes and 20+ moving obstacles to test path planners.', '开发包含 50 多条可选路线和 20 多个动态障碍物的仿真环境，测试路径规划算法。']

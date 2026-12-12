@@ -2125,6 +2125,101 @@ dialog.popup .address {
   margin-top: 28px;
   width: fit-content;
 }
+.note-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 10px;
+}
+.note-links .read {
+  min-height: 42px;
+  margin-top: 0;
+  gap: 7px;
+  font-size: 14px;
+}
+.note-links .read:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.note-links .icon {
+  width: 16px;
+}
+.evolution {
+  margin-top: 28px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid var(--line);
+}
+.evolution ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.evolution li {
+  position: relative;
+  padding: 0 18px 0 0;
+}
+.evolution li:last-child {
+  padding-right: 0;
+}
+.evolution li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset: 9px 0 auto 5px;
+  background: #41655f;
+  height: 1px;
+}
+.evolution span {
+  position: relative;
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  padding-right: 12px;
+  color: #b3cbc6;
+  background: #10171a;
+  font: 500 12px/18px var(--mono);
+  vertical-align: top;
+}
+.evolution span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.evolution h4 {
+  margin: 9px 0 5px;
+  font: 700 17px/1.35 var(--title);
+}
+.evolution p {
+  font-size: 14.5px;
+  text-wrap: pretty;
+}
+@media (max-width: 740px) {
+  .evolution ol {
+    grid-template-columns: 1fr;
+  }
+  .evolution li {
+    padding: 0 0 18px 21px;
+  }
+  .evolution li:last-child {
+    padding-bottom: 0;
+  }
+  .evolution li:not(:last-child)::before {
+    inset: 9px auto -9px 4px;
+    height: auto;
+    width: 1px;
+  }
+  .evolution span::before {
+    position: absolute;
+    left: -21px;
+  }
+  .evolution h4 {
+    margin: 3px 0;
+    font-size: 16px;
+  }
+}
 video {
   display: block;
   background: #080c0e;

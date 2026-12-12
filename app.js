@@ -173,7 +173,15 @@ function dateRange(value) {
     .join(' – ');
 }
 
-function roleEntry([date, name, role, summary]) {
+function noteLinks(ids = []) {
+  const links = ids.map((id) => postsById.get(id)).filter(Boolean);
+  if (!links.length) return '';
+  return `<div class="note-links">${links.map((post) =>
+    `<a class="read" href="#post/${post.id}">${tx(post.linkLabel || post.title)}${icons.right}</a>`
+  ).join('')}</div>`;
+}
+
+function roleEntry([date, name, role, summary, relatedNotes]) {
   // Keep the full source text visible. Split paragraphs into readable résumé bullets.
   const company = lang === 'zh' ? roleCompaniesZh[name] || name : name;
   const bullets = tx(summary)
@@ -188,7 +196,7 @@ function roleEntry([date, name, role, summary]) {
     })
     .join('');
   return `<article><div class="jobhead"><h3>${company}</h3><time>${dateRange(date)}</time></div>
-    <div class="position">${tx(role)}</div><ul>${bullets}</ul></article>`;
+    <div class="position">${tx(role)}</div><ul>${bullets}</ul>${noteLinks(relatedNotes)}</article>`;
 }
 
 function showResume() {
@@ -363,7 +371,16 @@ window.noteDemos.feedback = (host, translate) => {
   video.src = './media/' + projectsById.get('fruit').video;
 };
 
-// Keep the original #project/... and #post/... URLs shareable and compatible with Back.
+function renderEvolution(stages) {
+  const section = document.createElement('section');
+  section.className = 'evolution';
+  section.innerHTML = `<h3 class="small">${tx(['System evolution', '系统演进'])}</h3>
+    <ol>${stages.map(({ period, title, text }) => `
+      <li><span>${period}</span><h4>${tx(title)}</h4><p>${tx(text)}</p></li>`
+    ).join('')}</ol>`;
+  return section;
+}
+
 function renderArticle(item, body) {
   const demo = window.noteDemos[item.id];
   if (demo) {
@@ -371,6 +388,7 @@ function renderArticle(item, body) {
     body.innerHTML = `<div class="demo-label small">${label}</div><div class="note-demo"></div>`;
     demo(body.querySelector('.note-demo'), tx);
   } else body.replaceChildren();
+  if (item.evolution) body.append(renderEvolution(item.evolution));
   const article = document.createElement('article');
   article.className = 'blog-body';
   for (const [title, paragraphs] of tx(item.body)) {
@@ -389,6 +407,9 @@ function renderArticle(item, body) {
 function openDetail(item, isPost) {
   const content = el('detail-content');
   const changed = content.dataset.route !== location.hash;
+  el('close').innerHTML = history.state?.fromProject
+    ? tx(['← Back to project', '← 返回项目'])
+    : combo('close', '-', 'close');
   if (changed) {
     releaseVideo(content.querySelector('video'));
     content.dataset.route = location.hash;
@@ -428,9 +449,7 @@ function openDetail(item, isPost) {
     } else if (item.image) {
       content.querySelector('img').alt = t().photo + tx(item.title);
     }
-    body.innerHTML = tx(item.body)
-      .map((p) => `<p>${p}</p>`)
-      .join('');
+    body.innerHTML = tx(item.body).map((p) => `<p>${p}</p>`).join('') + noteLinks(item.relatedNotes);
   }
   if (item.video || item.id === 'feedback')
     body.insertAdjacentHTML(
@@ -438,9 +457,11 @@ function openDetail(item, isPost) {
       `<a class="read" href="${reel}" target="_blank" rel="noopener noreferrer">${t().watchFull}${icons.arrow}</a>`,
     );
   if (!detail.open) detail.showModal();
+  else if (changed) el('close').focus({ preventScroll: true });
   if (changed || isPost) detail.scrollTop = 0;
 }
 
+// Keep the original #project/... and #post/... URLs shareable and compatible with Back.
 function route() {
   const [kind, id] = location.hash.slice(1).split('/');
   const item = kind === 'project' ? projectsById.get(id) : kind === 'post' ? postsById.get(id) : null;
@@ -467,6 +488,10 @@ function route() {
 function closeDialog(dialog) {
   if (dialog === el('email')) {
     dialog.close();
+    return;
+  }
+  if (history.state?.fromProject) {
+    history.back();
     return;
   }
   const link = opener?.hash === location.hash ? opener : null;
@@ -554,17 +579,21 @@ document.addEventListener('click', (e) => {
   if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   if (link.closest('.sidebar')) toggleMenu(false);
   if (/^#(post\/|project\/|showreel)/.test(link.hash)) {
-    opener = link;
-    opener.sectionId = link.closest('section')?.id;
-    readingPosition = {
-      hash: location.hash,
-      href: link.hash,
-      section: opener.sectionId,
-      top: link.getBoundingClientRect().top,
-    };
+    // Keep the original page anchor when following a project link into a technical note.
+    const fromProject = detail.contains(link);
+    if (!fromProject) {
+      opener = link;
+      opener.sectionId = link.closest('section')?.id;
+      readingPosition = {
+        hash: location.hash,
+        href: link.hash,
+        section: opener.sectionId,
+        top: link.getBoundingClientRect().top,
+      };
+    }
     // Start playback in the click gesture, including on touch devices.
     e.preventDefault();
-    history.pushState({ portfolioDialog: true }, '', link.hash);
+    history.pushState({ portfolioDialog: true, fromProject }, '', link.hash);
     route();
   }
 });
