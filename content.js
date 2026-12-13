@@ -16,7 +16,14 @@ const copy = {
     "background": "Background",
     "personal": "Personal Projects",
     "intro": "I programmed three Unity games that shipped to arcades and co-developed a C++ game engine.",
-    "occupation": "Gameplay Programmer",
+    "occupation": "Gameplay Programmer / Software Engineer",
+    "tryDash": "Try the dash demo",
+    "expand": "Show all",
+    "collapse": "Show less",
+    "chapters": "Showreel chapters",
+    "flight": "Loadout & flight combat",
+    "traps": "Arena traps",
+    "shop": "Upgrade shop",
     "watch": "Watch showreel",
     "resume": "View experience",
     "shipped": "Shipped games",
@@ -24,9 +31,9 @@ const copy = {
     "engineering": "Engineering",
     "featured": "Featured case study",
     "physics": "C++  /  Collision detection",
-    "caseSummary": "Near a corner, two bounding boxes can overlap even when the shapes miss. In our 3D engine, I compare the squared distance to the closest point with the squared radius.",
+    "caseSummary": "Near a corner, two bounding boxes can overlap even when the shapes miss. Change the sphere’s radius and watch the closest-point test distinguish a miss from contact.",
     "touch": "Contact",
-    "breakdown": "Read the breakdown",
+    "breakdown": "Try the collision test",
     "selected": "Selected projects",
     "search": "Search all projects",
     "filter": "Project category",
@@ -38,8 +45,8 @@ const copy = {
     "none": "No matching projects.",
     "notes": "Technical notes",
     "interactive": "Interactive example",
-    "recording": "Gameplay replay",
-    "history": "Experience",
+    "recording": "Replay",
+    "history": "Work experience",
     "internships": "Internship experience",
     "education": "Education",
     "skills": "Skills",
@@ -77,7 +84,14 @@ const copy = {
     "background": "经历与背景",
     "personal": "个人开发",
     "intro": "我负责了三款已上线街机游戏的 Unity 玩法开发，也参与自研了 C++ 游戏引擎。",
-    "occupation": "游戏玩法程序员",
+    "occupation": "游戏玩法程序员 / 软件工程师",
+    "tryDash": "试试连续冲刺",
+    "expand": "展开全部",
+    "collapse": "收起",
+    "chapters": "合集章节",
+    "flight": "配置与空战",
+    "traps": "场地机关",
+    "shop": "升级商店",
     "watch": "观看实机合集",
     "resume": "查看经历",
     "shipped": "已上线游戏",
@@ -85,9 +99,9 @@ const copy = {
     "engineering": "工程项目",
     "featured": "精选技术案例",
     "physics": "C++  /  碰撞检测",
-    "caseSummary": "球体擦过盒角时，即使两个包围盒重叠，形状也可能没有接触。我在团队的 3D 引擎中找出盒子上离球心最近的点，比较距离平方与半径平方。",
+    "caseSummary": "球体擦过盒角时，即使两个包围盒重叠，形状也可能没有接触。拖动半径滑块，看看最近点检测如何区分擦过、相切和相交。",
     "touch": "刚好接触",
-    "breakdown": "查看原理与演示",
+    "breakdown": "试试碰撞检测",
     "selected": "精选项目",
     "search": "搜索全部项目",
     "filter": "项目分类",
@@ -166,6 +180,7 @@ const projects = [
   },
   {
     "id": "fruit",
+    "relatedNotes": ["feedback"],
     "group": 1,
     "image": "fruit-shadow-duel.jpg",
     "video": "fruit-shadow-duel.mp4",
@@ -242,6 +257,8 @@ const projects = [
   },
   {
     "id": "siege",
+    "relatedNotes": ["fmod-playback", "neutral-camps", "ui-system"],
+    "diagram": ["cue-order.svg", "FMOD playback diagram", "FMOD 播放时序示意图"],
     "group": 1,
     "tech": "C++ · Lua · Bullet Physics · FMOD · JSON",
     "title": [
@@ -268,19 +285,20 @@ const projects = [
     "body": [
       [
         "I co-developed a modular C++ 3D engine with Bullet physics and Lua scripting. For the game, I implemented 10+ gameplay object types and four Lua systems for aggro, neutral camps, difficulty and bonuses. I designed attack abilities and neutral camps and tuned the game balance.",
-        "I built a UI manager and reusable components with layouts defined in JSON. For 3D positional audio, I used FMOD’s asynchronous loading API and sequenced playback so that cues played in the intended order once their assets were ready. I pooled unused audio resources for reuse across scene changes."
+        "I built a UI manager and reusable components with layouts defined in JSON. For example, I configured the credits screen and its return button. For 3D positional audio, I used FMOD’s asynchronous loading API and sequenced playback so that cues played in the intended order once their assets were ready. I pooled unused audio resources for reuse across scene changes."
       ],
       [
         "我与团队共同开发了集成 Bullet 物理和 Lua 脚本的模块化 C++ 3D 引擎。在游戏中，我实现了 10 种以上的玩法对象，以及管理仇恨、中立营地、难度和加成的四套 Lua 系统。我还设计了攻击技能与中立营地，并调整游戏平衡。",
-        "我编写了 UI 管理器和可复用的组件，用 JSON 定义界面布局。3D 空间音频使用 FMOD 的异步加载接口，我实现了播放顺序控制，待音频就绪后按预定顺序播放，并将闲置音频资源放入池中，供其他场景复用。"
+        "我编写了 UI 管理器和可复用的组件，用 JSON 定义界面布局，其中包括制作名单页面和返回主菜单的按钮。3D 空间音频使用 FMOD 的异步加载接口，我实现了播放顺序控制，待音频就绪后按预定顺序播放，并将闲置音频资源放入池中，供其他场景复用。"
       ]
     ]
   },
   {
     "id": "switch",
     "relatedNotes": ["state-machine"],
+    "diagram": ["dash.svg", "State transition diagram", "状态切换示意图"],
     "group": 1,
-    "tech": "Unity · C++ · Nintendo Switch",
+    "tech": "Unity · C# · C++ · Nintendo Switch",
     "title": [
       "Nintendo Switch Game Development",
       "Nintendo Switch 游戏开发"
@@ -305,13 +323,13 @@ const projects = [
     "body": [
       [
         "I led gameplay programming for our third-person shooter, building the combat, enemy spawning and object cleanup systems.",
-        "I adapted the character state machine I built during my LiquidMeow Games internship for our Switch game. I separated the transition logic from character behavior so projectiles could use it too. A teammate then used the same code for the pause and settings menus.",
+        "I adapted the character state machine I built during my LiquidMeow Games internship for our Switch game. I wrote the registration and transition logic, then moved the module from the enemy code into the shared layer without changing those rules. I reused it for characters and projectiles. A teammate used it for the pause and settings menus.",
         "On Switch hardware, I fixed occasional drops to 5–10 FPS by adjusting a Unity setting.",
         "I also developed two Unity games, a sumo game with controller support for up to four local players and a pachinko-style arcade game. I built four C++ demos to validate audio, touch input, joystick input and gyroscope functionality on the console."
       ],
       [
         "我主导第三人称射击游戏的玩法编程，负责战斗、敌人生成与对象清理。",
-        "在 LiquidMeow Games 实习时，我为街机游戏开发了角色状态机。到了 Switch 项目，我把其中的状态切换逻辑提炼成通用模块，先用于角色和投射物。随后，队友也用我写的这套代码实现了暂停和设置菜单。",
+        "在 LiquidMeow Games 实习时，我为街机游戏开发了角色状态机。在 Switch 项目中，我独立实现了状态注册和切换逻辑。把模块从敌人系统移到共享层时，这些规则一行也没改。我把它复用于角色和投射物，队友用同一套代码接入了暂停和设置菜单。",
         "Switch 实机上偶尔会掉到 5–10 FPS，我通过调整一项 Unity 设置修复了这个问题。",
         "我还用 Unity 开发了支持最多四人同机手柄对战的相扑游戏，以及一款弹珠街机游戏。此外，我编写了四个 C++ 演示程序，在主机上验证音频、触摸、摇杆和陀螺仪功能。"
       ]
@@ -320,14 +338,14 @@ const projects = [
   {
     "id": "engines",
     "group": 1,
-    "tech": "C++ · GLFW · ImGui · FMOD",
+    "tech": "C++ · OpenGL · ImGui · GLFW · FMOD",
     "title": [
       "Custom Game Engine Projects",
       "自研游戏引擎项目"
     ],
     "type": [
-      "3D physics / 2D rhythm",
-      "3D 物理 / 2D 音游"
+      "3D parkour / 2D rhythm",
+      "3D 跑酷 / 2D 音游"
     ],
     "dates": "2024.09–2025.04",
     "place": [
@@ -339,18 +357,51 @@ const projects = [
       "玩法、UI、物理程序／独立开发者"
     ],
     "desc": [
-      "I implemented collisions and physics components in a team-built 3D engine, and built a separate 2D rhythm engine.",
-      "我在团队自研的 3D 引擎中实现碰撞检测与物理组件，另行开发了一套 2D 节奏游戏引擎。"
+      "I worked on gameplay, physics and UI for Traversal, a six-level first-person parkour game built with our custom 3D engine. I also built a separate 2D rhythm engine.",
+      "我为团队自研 3D 引擎上的第一人称跑酷游戏《Traversal》开发了物理组件、关卡交互和游戏 UI，另独立开发了 2D 音游引擎。"
     ],
-    "body": [
-      [
-        "I co-developed a 3D engine from scratch. I implemented box and sphere collision detection and physics components, and used ImGui to build hierarchical menus and global settings. I also designed gameplay features and two levels.",
-        "For a separate project, I built a 2D rhythm game engine in C++ with GLFW. The engine handles gameplay through events, judges the timing of player inputs and uses FMOD for audio playback."
-      ],
-      [
-        "我与团队从零开发了 3D 引擎。我负责盒体与球体的碰撞检测及物理组件，用 ImGui 编写了分级菜单和全局设置界面，也设计了游戏玩法和两个关卡。",
-        "在另一个项目中，我以 C++ 和 GLFW 开发了 2D 节奏游戏引擎，通过事件驱动玩法逻辑，对玩家输入的时机进行判定，并使用 FMOD 播放音频。"
-      ]
+    "sections": [
+      {
+        "heading": ["Traversal · First-person parkour", "《Traversal》· 第一人称跑酷"],
+        "body": [
+          [
+            "I co-developed a C++ and OpenGL engine with my team. We used it to build Traversal, a playable 3D game with two tutorials, three intermediate courses and one advanced course. Players sprint, jump, slide and run along walls to reach each exit.",
+            "I helped design and tune both tutorials. To make the last jump in the first tutorial easier, I lowered the landing platform after the wall run and moved the key and exit to match. In the second, players jump out of a slide to cross gaps and chain jumps between platforms. I adjusted the obstacles and the key pickup along that route."
+          ],
+          [
+            "我和团队用 C++ 和 OpenGL 开发了 3D 引擎，并用这套引擎制作了可从头玩到通关的第一人称跑酷游戏《Traversal》。全程共六关，包括两个教学关、三个中级关和一个高级关。玩家通过冲刺、跳跃、滑铲和沿墙跑抵达各关出口。",
+            "我参与了两个教学关的设计与调校。第一关引导玩家从助跑跳过渡到沿墙跑。为了降低最后一跳的难度，我下调了落脚平台的高度，并相应调整了钥匙和出口的位置。第二关要求玩家滑铲起跳越过深坑，再连续跳上平台。我调整了这段路线上的障碍物和钥匙位置。"
+          ]
+        ]
+      },
+      {
+        "heading": ["From collision to level transition", "从碰撞检测到开门切关"],
+        "body": [
+          [
+            "I implemented rigid-body components and collision callbacks and worked on box and sphere collision detection. In Traversal, I used those callbacks to connect key pickups to locked exits. A pickup records the key ID on the player. The exit checks for the matching ID and triggers the next level only once, even if the player stays in contact with the door.",
+            "I also worked on respawning after falls and built the in-game pause menu in ImGui. Players can use a keyboard or controller to review the controls, adjust music and sound effects separately, tune mouse and stick sensitivity, then resume the course."
+          ],
+          [
+            "我编写了刚体组件和碰撞回调，参与盒体与球体的碰撞检测，并用回调实现了钥匙拾取和出口解锁。玩家碰到钥匙时，系统会记录钥匙编号。需要钥匙的出口会核对编号，匹配后只触发一次切关，避免玩家持续接触门时连续跳关。",
+            "我还参与了坠落重生逻辑的开发，并用 ImGui 实现了游戏内的多级暂停菜单。玩家可以用键盘或手柄查看操作说明，分别调节音乐和音效音量，调整鼠标与摇杆灵敏度，再返回关卡继续挑战。"
+          ]
+        ],
+        "relatedNotes": ["physics-system", "ui-system"]
+      },
+      {
+        "heading": ["Independent 2D rhythm engine", "独立开发的 2D 音游引擎"],
+        "body": [
+          [
+            "I also built a 2D rhythm engine in C++ with GLFW. My work covered event-driven gameplay, input timing and FMOD audio playback.",
+            "The public prototype generates falling tiles across ten lanes without a soundtrack. Holding a lane key temporarily removes its collider. Releasing it restores the collider. The physics system broadcasts collision events, and the game deducts points on frames with contact."
+          ],
+          [
+            "我还用 C++ 和 GLFW 独立开发了 2D 节奏游戏引擎，负责事件驱动的玩法、按键时机判定和 FMOD 音频播放。",
+            "公开原型没有配乐，由程序在十条轨道上生成落块。按住对应按键会暂时移除该轨道的碰撞体，松开后恢复。物理系统广播碰撞事件，游戏在检测到碰撞的帧扣分。"
+          ]
+        ],
+        "source": ["https://github.com/KeitherJinn/CS529F24/tree/565b4e0db6e262e53663c8b35575f90b4392aa97/FALL2024", "View the 2D prototype on GitHub", "在 GitHub 查看 2D 原型"]
+      }
     ]
   },
   {
@@ -529,6 +580,7 @@ const notes = [
   },
   {
     "id": "fmod-playback",
+    "linkLabel": ["Try FMOD cue ordering", "试试 FMOD 播放时序"],
     "title": [
       "Two sounds load out of order. Which plays first?",
       "两个音效的加载顺序颠倒了，先播哪一个？"
@@ -588,7 +640,7 @@ const notes = [
       {
         "period": "2026",
         "title": ["Nintendo Switch", "Nintendo Switch 项目"],
-        "text": ["I separated the rules for changing states from character behavior so projectiles could use the same code.", "我把状态切换规则从角色行为中提取出来，让投射物也能复用同一套逻辑。"]
+        "text": ["I moved my state machine out of the enemy module into shared code. Characters and projectiles now supplied their own actions to the same transition logic.", "我把自己实现的状态机从敌人模块移到共享层，角色和投射物各自定义动作，共用同一套切换规则。"]
       },
       {
         "period": "2026",
@@ -645,6 +697,7 @@ const notes = [
   },
   {
     "id": "neutral-camps",
+    "linkLabel": ["Test camp aggro", "测试营地仇恨"],
     "title": [
       "Who does a neutral camp fight?",
       "中立营地到底该打谁？"
@@ -661,7 +714,7 @@ const notes = [
         ],
         [
           "Damage received determines the focus",
-          "When a member takes damage from a known faction, the camp adds that damage to the faction’s total. Picture player units dealing 12 damage followed by enemy units dealing 8. The player side still leads. Another 7 damage from the enemy would move the focus to that side. These numbers illustrate the comparison. Each recognized hit also refreshes the aggro deadline, and members discard old targets and paths so they can react to the new decision."
+          "When a member takes damage from a known faction, the camp adds that damage to the faction’s total. Picture player units dealing 12 damage followed by enemy units dealing 8. The player side still leads. Another 7 damage from the enemy would move the focus to that side. These numbers illustrate the comparison. A tie goes to the enemy faction. Each valid hit restarts the 20-second aggro window. Surviving members drop their targets and paths so they can respond to the new decision."
         ],
         [
           "Forgetting is part of targeting",
@@ -669,7 +722,7 @@ const notes = [
         ],
         [
           "The reward answers a different question",
-          "A camp may carry a reward. The clearing logic waits for zero surviving members and records that the reward has been granted, so later updates cannot grant it again. The reward recipient follows the last recorded attacking faction. A useful test is to let one side deal most of the damage and the other land the final hit, then advance one extra update and check both the recipient and the number of payouts."
+          "The camp resolves a clear once, when its last defender falls. I use the last valid hit to determine who cleared it. If the player lands that hit, the game grants the bonus pack. An enemy clear triggers a notification. To test the distinction, let the enemy deal most of the damage and the player finish the camp. One more update should leave the player with exactly one bonus pack."
         ]
       ],
       [
@@ -679,7 +732,7 @@ const notes = [
         ],
         [
           "把一次交火算给整个营地",
-          "营地成员受到可识别阵营的伤害时，管理器会把伤害累加到对应阵营。举例来说，玩家阵营先造成 12 点，敌方再造成 8 点，营地仍优先对付玩家。如果敌方再打出 7 点，累计伤害变为 15 点，优先阵营就会改变。这组数字用于说明计算规则。每次有效命中也会刷新仇恨时限，成员放下旧目标、清除旧路径，重新响应营地的决定。"
+          "营地成员受到可识别阵营的伤害时，管理器会把伤害累加到对应阵营。举例来说，玩家阵营先造成 12 点，敌方再造成 8 点，营地仍优先对付玩家。如果敌方再打出 7 点，累计伤害变为 15 点，优先阵营就会改变。这组数字用于说明计算规则。双方伤害相同时，守卫优先对付敌方。每次有效命中都会重新开始 20 秒的仇恨计时。存活成员清空目标和路径，按新的决定重新寻路。"
         ],
         [
           "脱战也要处理寻路状态",
@@ -687,7 +740,7 @@ const notes = [
         ],
         [
           "仇恨目标和奖励归属分别计算",
-          "营地可以配置奖励。清算逻辑会等到所有成员都被击败，并记录奖励已经发放，避免后续更新重复结算。奖励看最后一次有效命中的阵营。可以设计一场交火，让一方造成大部分伤害，另一方完成最后一击，再多推进一次更新，分别检查领取方和奖励次数。"
+          "最后一名守卫倒下时，我用最后一次有效命中判定清营方。玩家清营就发放加成，敌方清营则显示提示。可以让敌方造成大部分伤害，玩家完成最后一击，再多推进一帧。此时玩家应当恰好拿到一份加成，后续更新也不会重复发放。"
         ]
       ]
     ]
@@ -698,8 +751,8 @@ const notes = [
     "evolution": [
       {
         "period": "2024–2025",
-        "title": ["Custom 3D engine", "自研 3D 引擎"],
-        "text": ["I built nested menus and global settings with ImGui, working out how players would navigate between screens.", "我用 ImGui 开发分级菜单和全局设置，梳理玩家在不同界面之间的操作路径。"]
+        "title": ["Traversal · Custom 3D engine", "《Traversal》· 自研 3D 引擎"],
+        "text": ["I built the pause menu in ImGui. Players could use a controller to open settings, adjust stick sensitivity and return to the course.", "我用 ImGui 实现了多级暂停菜单。玩家可以用手柄进入设置，调整摇杆灵敏度，再返回跑酷关卡。"]
       },
       {
         "period": "2025",
@@ -724,7 +777,7 @@ const notes = [
       [
         [
           "Which card will the player confirm?",
-          "In the arcade shop, players needed to see which upgrade they were about to buy. In Siegebreaker, I made that choice explicit in the layout. My UI manager reads the starting focus and the direction links for each button from JSON. The demo above models the three-card upgrade menu from that RTS."
+          "In the arcade shop, players needed to see which upgrade they were about to buy. In Siegebreaker, I worked on the UI manager and reusable controls. Our layouts store the starting focus and each button’s directional links in JSON. I recreated the team’s three-card upgrade menu above so you can test those links."
         ],
         [
           "The middle card knows its neighbors",
@@ -742,7 +795,7 @@ const notes = [
       [
         [
           "按下确认，玩家会选中哪张卡？",
-          "在街机游戏的商店里，玩家需要看清即将购买的升级项。后来开发 Siegebreaker 时，我把默认焦点和每个按钮的方向链接写进 JSON 布局，由我编写的 UI 管理器读取。上方演示还原的是这款即时战略游戏的三卡升级菜单。"
+          "在街机游戏的商店里，玩家需要看清即将购买的升级项。开发 Siegebreaker 时，我负责编写 UI 管理器和可复用组件。团队用 JSON 布局记录默认焦点与按钮的方向链接。我在上方复现了团队的三卡升级菜单，可以直接测试这些链接。"
         ],
         [
           "中间那张卡有两个邻居",
@@ -761,6 +814,7 @@ const notes = [
   },
   {
     "id": "physics-system",
+    "linkLabel": ["Try the collision test", "试试碰撞检测"],
     "title": [
       "Does the sphere actually touch the box?",
       "球体真的碰到盒子了吗？"
@@ -773,7 +827,7 @@ const notes = [
       [
         [
           "Choose a question for each pair of shapes",
-          "In a team-built C++ 3D engine, my work included box and sphere collision detection and physics components. The geometry question depends on the shape pair. For two spheres, compare the squared distance between centers to the square of the sum of their radii. For two axis-aligned boxes, look for overlapping intervals on all three axes. A sphere meeting a box needs a different check, especially near a corner."
+          "I worked on collision detection and wrote rigid-body components and collision callbacks for the C++ engine behind our parkour game Traversal. The interactive example isolates the geometry behind our team’s sphere–box test. The geometry question depends on the shape pair. For two spheres, compare the squared distance between centers to the square of the sum of their radii. For two axis-aligned boxes, look for overlapping intervals on all three axes. A sphere meeting a box needs a different check, especially near a corner."
         ],
         [
           "Find the closest point on the box",
@@ -791,7 +845,7 @@ const notes = [
       [
         [
           "按形状组合选择检测方法",
-          "在团队自研的 C++ 3D 引擎中，我参与实现了盒体与球体碰撞检测和物理组件。两个球体可以比较球心距离的平方与半径和的平方；两个轴对齐盒则需要检查三个轴上的区间是否都重叠。球体碰到盒角时，如果照搬盒体之间的判定，就可能把擦过误判为命中。"
+          "在跑酷游戏《Traversal》使用的自研 C++ 3D 引擎中，我参与了碰撞检测的开发，编写了刚体组件与碰撞回调。上面的独立演示复现了团队球盒检测中的几何计算。两个球体可以比较球心距离的平方与半径和的平方；两个轴对齐盒则需要检查三个轴上的区间是否都重叠。球体碰到盒角时，如果照搬盒体之间的判定，就可能把擦过误判为命中。"
         ],
         [
           "先找到盒子上距离球心最近的点",
@@ -810,6 +864,7 @@ const notes = [
   },
   {
     "id": "feedback",
+    "linkLabel": ["Replay the flame trap", "回放喷火机关"],
     "title": [
       "Reading an arcade trap in four beats",
       "从四个瞬间读懂一个机厅机关"
@@ -945,7 +1000,7 @@ const internshipRoles = [
     ],
     [
       "Programmed all gameplay systems for three Unity games that shipped to arcades. The titles included a 3D flight shooter, a party game and a multiplayer roguelike.\nBuilt three combat systems, enemy spawning and controller support for up to four local players. Designed recoil-based movement for Zero-G Shooter.\nDrew on my UI work in a custom 3D engine to build module and weapon selection in Starsea Combat and the three-choice upgrade shop in Zero-G Shooter.\nBuilt a character state machine that I later generalized for a Nintendo Switch project. A teammate reused it for menus.\nWorked with programmers, artists and designers on mechanics and levels for five shipped titles. Tested functionality, level difficulty and map exploration edge cases across more than five projects.",
-      "为三款已在机厅上线的 Unity 游戏编写完整玩法系统与程序逻辑，涵盖 3D 飞船射击、派对对战和多人 Roguelike。\n实现三套战斗系统、敌人生成和最多四人的本地手柄输入，为《失重射击》设计后坐力移动玩法。\n借鉴自研 3D 引擎的菜单设计经验，开发《星海空战》的飞船模块与武器选择界面，以及《失重射击》的三选一升级商店。\n开发角色状态机，后来将它改进为 Nintendo Switch 项目中角色、投射物和菜单共用的通用模块。\n与程序、美术及策划合作，为五款已上线游戏设计玩法机制和关卡。在超过五个项目中进行功能测试、难度试玩和地图探索边界检查。"
+      "为三款已在机厅上线的 Unity 游戏编写完整玩法系统与程序逻辑，涵盖 3D 飞船射击、派对对战和多人 Roguelike。\n实现三套战斗系统、敌人生成和手柄输入，支持最多四人同机游玩。我还为《失重射击》设计了后坐力移动玩法。\n借鉴自研 3D 引擎的菜单设计经验，开发《星海空战》的飞船模块与武器选择界面，以及《失重射击》的三选一升级商店。\n开发角色状态机，后来在 Nintendo Switch 项目中提炼为角色和投射物共用的模块，队友将它接入菜单。\n与程序、美术及策划合作，为五款已上线游戏设计玩法机制和关卡。在超过五个项目中进行功能测试、难度试玩和地图探索边界检查。"
     ],
     ["ui-system", "state-machine"]
   ],
@@ -1070,21 +1125,21 @@ const interests = [
 
 // New items without custom teasers automatically fall back to their original descriptions.
 const gamePreviews = {
-  starsea: ['00:21', 'Choose ship modules and weapons, dodge missiles and time your shield.', '配置机体与武器，躲避导弹，把握开盾时机。'],
-  fruit: ['00:33', 'Fight through portals, rotating blades and pressure-triggered flame traps.', '穿过传送门、躲避旋转刀臂，踩下按钮启动喷火机关。'],
-  zero: ['00:28', 'Use recoil to move and spend rewards on one of three upgrades.', '利用射击后坐力移动，在商店里三选一升级。']
+  starsea: ['00:21', 'I built the ship loadout UI and programmed flight combat.', '我实现了飞船配置界面和空战玩法。'],
+  fruit: ['00:33', 'I programmed local combat, traps and respawning.', '我实现了本地对战、场地机关和角色重生逻辑。'],
+  zero: ['00:28', 'I designed recoil movement and built the upgrade shop.', '我设计了后坐力移动机制，并实现了升级商店。']
 };
 
 // Recent gameplay work comes first. Other engineering projects follow by recency.
 const projectHighlights = {
   siege: ['cap', 'Siegebreaker: Warlords', 'Siegebreaker: Warlords', 'I built 10+ gameplay object types, four Lua systems, a UI manager and 3D audio.', '实现 10 余种玩法对象、四套 Lua 系统、UI 管理器和 3D 空间音频。'],
   switch: ['switch', 'Nintendo Switch', 'Nintendo Switch 游戏开发', 'I generalized my arcade state machine for characters and projectiles. A teammate reused it for menus.', '把街机角色状态机改进为角色与投射物共用的模块，队友也将它复用于菜单。'],
-  engines: ['cube', 'Custom game engines', '自研游戏引擎', 'I implemented 3D collision detection and built a separate 2D rhythm engine.', '参与实现 3D 碰撞检测，独立开发 2D 音游引擎。'],
+  engines: ['cube', 'Custom game engines', '自研游戏引擎', 'I worked on physics, UI and two tutorial levels for Traversal, a six-level parkour game built with our 3D engine. I also built a 2D rhythm engine.', '我为团队自研 3D 引擎上的跑酷游戏《Traversal》编写物理组件和 UI，参与六关中两个教学关的设计，另独立开发了 2D 音游引擎。'],
   local: ['code', 'Local AI & app development', '本地模型与应用开发', 'I compared four local language models and built Android and Windows apps with AI assistance.', '评测四个本地语言模型，借助 AI 开发 Android 和 Windows 应用。'],
   planning: ['path', 'Vehicle path planning', '车辆路径规划', 'I built a simulator with 50+ routes and 20+ moving obstacles to test path planners.', '开发包含 50 多条可选路线和 20 多个动态障碍物的仿真环境，测试路径规划算法。']
 };
 const featuredNotes = {
-  'state-machine': ['dash.svg','State machines','状态机','In our Switch game, I kept an active dash from restarting when the player held the button.', '我在 Switch 游戏中避免了长按按键反复触发冲刺、重置计时的问题。'],
+  'state-machine': ['dash.svg','State machines','状态机','Try a second dash request while the first is active. My transition logic keeps the impulse count at one.', '冲刺期间再请求一次冲刺，看看我编写的状态切换逻辑如何避免重复施加冲量。'],
   'fmod-playback': ['cue-order.svg','Game audio','游戏音频','In Siegebreaker, I kept FMOD cues in sequence even when the second sound loaded first.', '在 Siegebreaker 中，即使第二个音效先加载完成，我也确保 FMOD 按预期顺序播放。'],
   feedback: ['trap.jpg','Gameplay feedback','玩法反馈','In Fruit Shadow Duel, a player steps on a switch. Flames fire, the score changes and the character respawns.', '《水果影武决》中，角色踩下按钮、火焰展开、分数改变，随后角色重生。']
 };

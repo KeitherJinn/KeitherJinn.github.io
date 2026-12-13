@@ -40,6 +40,10 @@ function translateUI() {
     'Daoming Wang — Gameplay Programmer & Software Engineer',
     'Daoming Wang · 游戏玩法程序员与软件工程师',
   ]);
+  all('[data-roles]').forEach((node) => {
+    const [game, software] = c.occupation.split(' / ');
+    node.innerHTML = `<span>${game}</span><span class="role-divider"> / </span><span>${software}</span>`;
+  });
   all('[data-label]').forEach((n) => (n.textContent = c[n.dataset.label]));
   all('[data-aria]').forEach((n) => n.setAttribute('aria-label', c[n.dataset.aria]));
   all('[data-icon]').forEach((n) => (n.innerHTML = icons[n.dataset.icon]));
@@ -52,7 +56,7 @@ function translateUI() {
     n.innerHTML =
       n.id === 'language'
         ? icons.globe + tx(['English <span>/</span> 中文', '中文 <span>/</span> English'])
-        : tx(['中文', 'English']);
+        : tx(['中文', n.id === 'mobile-language' ? 'EN' : 'English']);
   });
   all('[data-email],[data-send]').forEach((n) => {
     n.href = 'mailto:' + emailAddress;
@@ -67,12 +71,17 @@ function translateUI() {
       const group = id === 'resume' ? c.background : id === 'engineering' ? c.personal : '';
       return (
         (group ? `<div class="small navhead">${group}</div>` : '') +
-        `<a class="navlink" href="#${id}">${icons[navIcons[i]]}${c.nav[i]}</a>`
+        `<a class="navlink" href="#${id}">${icons[navIcons[i]]}${c.nav[i]}` +
+        (id === 'work' ? `<span class="game-count">${projects.filter((p) => p.image).length}</span>` : '') +
+        '</a>'
       );
     })
     .join('');
   el('search').placeholder = c.search;
-  el('filters').innerHTML = c.filters.map((s, i) => `<button data-filter="${i}">${s}</button>`).join('');
+  el('filters').innerHTML = c.filters.map((s, i) => {
+    const total = projects.filter((p) => !i || p.group === i).length;
+    return `<button data-filter="${i}">${s} <span>${total}</span></button>`;
+  }).join('');
   el('feature-title').textContent = tx(projectsById.get('starsea').title);
   el('case-title').textContent = tx(postsById.get('physics-system').title);
   setReelStatus(reelStatus);
@@ -96,9 +105,7 @@ function renderGames() {
 function renderProjects() {
   const query = el('search').value.trim().toLowerCase();
   const priority = Object.keys(projectHighlights);
-  // The shipped games already have a row above. Include them in searches and Games results.
   const matches = projects.filter((p) => {
-    if (!query && !filter && p.image) return false;
     if (filter && p.group !== filter) return false;
     const text = [
       ...p.title,
@@ -108,7 +115,7 @@ function renderProjects() {
       p.dates,
       ...p.role,
       ...p.place,
-      ...p.body.flat(),
+      ...(p.sections || [p]).flatMap((part) => [...(part.heading || []), ...part.body.flat()]),
       p.image ? 'Unity C#' : '',
       ...(projectHighlights[p.id] || []),
       ...(gamePreviews[p.id] || []),
@@ -116,7 +123,7 @@ function renderProjects() {
     return text.join(' ').toLowerCase().includes(query);
   });
   function rank(p) {
-    if (p.image) return -1;
+    if (p.image) return priority.length + 1;
     return priority.includes(p.id) ? priority.indexOf(p.id) : priority.length;
   }
   matches.sort((a, b) => rank(a) - rank(b));
@@ -128,10 +135,24 @@ function renderProjects() {
         ...p.desc,
       ];
       const tech = p.tech.split(' · ').slice(0, 3).join(' · ');
-      return `<article><a href="#project/${p.id}">
-      <div class="pname">${icons[glyph]}<div>${tx([en, zh])}<span>${tech}</span></div></div>
-      <p>${tx([descEn, descZh])}</p>${icons.arrow}
-    </a></article>`;
+      const name = tx([en, zh]);
+      if (p.image) {
+        return `<article class="clip-row"><a href="#project/${p.id}">
+          <div class="pname">${icons.play}${name}</div>
+          <span>${tx(p.type)}</span><small>${gamePreviews[p.id]?.[0] || ''}</small>${icons.arrow}
+        </a></article>`;
+      }
+      const summary = tx([descEn, descZh]);
+      const heading = `<div class="pname">${icons[glyph]}<div>${name}<span>${tech}</span></div></div>`;
+      if (p.diagram) {
+        const [image, ...caption] = p.diagram;
+        return `<article class="spotlight"><a href="#project/${p.id}">
+          <figure><img src="./media/${image}" loading="lazy" width="360" height="150" alt="">
+            <figcaption class="small">${tx(caption)}</figcaption></figure>
+          ${heading}${icons.arrow}<p>${summary}</p>
+        </a></article>`;
+      }
+      return `<article><a href="#project/${p.id}">${heading}<p>${summary}</p>${icons.arrow}</a></article>`;
     })
     .join('');
   el('no-results').hidden = !!matches.length;
@@ -146,7 +167,7 @@ function renderNotes() {
       if (!note) return '';
       return `<article><a href="#post/${id}">
       <div class="diagram"><img loading="lazy" src="./media/${cover}" alt=""></div>
-      <div class="small">${tx([en, zh])}</div>
+      <div class="small">${tx([en, zh])}${id === 'feedback' ? ' · ' + t().recording : ''}</div>
       <h3>${tx(note.title)}${icons.arrow}</h3><p>${tx([descEn, descZh])}</p>
     </a></article>`;
     })
@@ -181,8 +202,8 @@ function noteLinks(ids = []) {
   ).join('')}</div>`;
 }
 
+const expandedRoles = new Set();
 function roleEntry([date, name, role, summary, relatedNotes]) {
-  // Keep the full source text visible. Split paragraphs into readable résumé bullets.
   const company = lang === 'zh' ? roleCompaniesZh[name] || name : name;
   const bullets = tx(summary)
     .split(/\n+/)
@@ -193,10 +214,16 @@ function roleEntry([date, name, role, summary, relatedNotes]) {
         '<b>$&</b>',
       );
       return `<li>${highlighted}</li>`;
-    })
-    .join('');
+    });
+  const id = 'role-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const isOpen = expandedRoles.has(id);
+  const toggle = bullets.length > 2
+    ? `<button class="role-toggle" aria-controls="${id}" aria-expanded="${isOpen}">
+        ${isOpen ? t().collapse : t().expand}${icons.down}</button>`
+    : '';
   return `<article><div class="jobhead"><h3>${company}</h3><time>${dateRange(date)}</time></div>
-    <div class="position">${tx(role)}</div><ul>${bullets}</ul>${noteLinks(relatedNotes)}</article>`;
+    <div class="position">${tx(role)}</div><ul id="${id}" class="${isOpen ? 'expanded' : ''}">${bullets.join('')}</ul>
+    ${toggle}${noteLinks(relatedNotes)}</article>`;
 }
 
 function showResume() {
@@ -283,11 +310,30 @@ function releaseVideo(video) {
 function openReel() {
   if (reelDialog.open) return;
   setReelStatus('');
+  markChapter(0);
   reelDialog.showModal();
   reelVideo.src = el('reel-player').dataset.src;
+  playReel();
+}
+
+function playReel() {
   reelVideo.play().catch((error) => {
     if (reelDialog.open && error.name !== 'AbortError')
       setReelStatus(error.name === 'NotAllowedError' ? 'reelManual' : 'reelFailed');
+  });
+}
+const chapterButtons = all('#reel-player [data-seek]');
+function markChapter(time) {
+  const current = chapterButtons.filter((button) => Number(button.dataset.seek) <= time).at(-1);
+  chapterButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === current)));
+}
+reelVideo.addEventListener('timeupdate', () => markChapter(reelVideo.currentTime));
+for (const chapter of chapterButtons) {
+  chapter.addEventListener('click', () => {
+    const start = Number(chapter.dataset.seek);
+    reelVideo.currentTime = start;
+    markChapter(start);
+    playReel();
   });
 }
 reelVideo.addEventListener('error', () => {
@@ -449,7 +495,15 @@ function openDetail(item, isPost) {
     } else if (item.image) {
       content.querySelector('img').alt = t().photo + tx(item.title);
     }
-    body.innerHTML = tx(item.body).map((p) => `<p>${p}</p>`).join('') + noteLinks(item.relatedNotes);
+    body.innerHTML = (item.sections || [item]).map((part) => {
+      const title = part.heading ? `<h3 class="project-heading">${tx(part.heading)}</h3>` : '';
+      const paragraphs = tx(part.body).map((p) => `<p>${p}</p>`).join('');
+      const [url, ...label] = part.source || [];
+      const source = url
+        ? `<a class="read" href="${url}" target="_blank" rel="noopener noreferrer">${tx(label)}${icons.arrow}</a>`
+        : '';
+      return title + paragraphs + noteLinks(part.relatedNotes) + source;
+    }).join('');
   }
   if (item.video || item.id === 'feedback')
     body.insertAdjacentHTML(
@@ -552,9 +606,20 @@ function render() {
 document.addEventListener('click', (e) => {
   if (e.target === el('sidebar') || e.target.closest('#menu-close')) toggleMenu(false);
   if (e.target.closest('#menu')) toggleMenu(true);
-  if (e.target.closest('[data-contact]')) {
-    toggleMenu(false);
+  if (e.target.closest('[data-contact]') && !mobile.matches && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault();
     el('email').showModal();
+    return;
+  }
+  const toggle = e.target.closest('.role-toggle');
+  if (toggle) {
+    const list = el(toggle.getAttribute('aria-controls'));
+    const expanded = list.classList.toggle('expanded');
+    if (expanded) expandedRoles.add(list.id);
+    else expandedRoles.delete(list.id);
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.innerHTML = (expanded ? t().collapse : t().expand) + icons.down;
+    if (!expanded) toggle.closest('article').scrollIntoView({ block: 'nearest' });
   }
   const copyButton = e.target.closest('[data-copy]');
   if (copyButton) copyEmail(copyButton);
@@ -613,4 +678,4 @@ window.addEventListener('hashchange', route);
 window.addEventListener('scroll', highlightNav, { passive: true });
 window.addEventListener('resize', highlightNav);
 render();
-if (navIds.includes(location.hash.slice(1))) el(location.hash.slice(1)).scrollIntoView();
+if ([...navIds, 'contact'].includes(location.hash.slice(1))) el(location.hash.slice(1)).scrollIntoView();

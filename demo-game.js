@@ -12,6 +12,55 @@
     return (selector) => host.querySelector(selector);
   }
 
+  // All three examples run their displayed JavaScript locally. No project source is embedded.
+  function checks(host, tx, model, title, cases, context, note) {
+    const passed = cases.filter((row) => row.ok).length;
+    const rows = cases.map(({ input, expected, observed, ok }) => `<tr data-pass="${ok}">
+      <th scope="row">${input}</th><td>${expected}</td>
+      <td>${observed}${ok ? '' : tx([' (failed)', '（未通过）'])}</td>
+    </tr>`);
+    host.insertAdjacentHTML('beforeend', `<div class="gd-checks">
+      <table>
+        <caption>${tx(title)}
+          <span>${passed} / ${cases.length} ${tx(['passed', '通过'])}</span>
+        </caption>
+        <thead><tr><th scope="col">${tx(['Input', '输入'])}</th>
+          <th scope="col">${tx(['Expected', '预期'])}</th>
+          <th scope="col">${tx(['Observed', '实测'])}</th></tr></thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+      <p>${tx(context)}</p>
+      <details>
+        <summary>${tx(['View the JavaScript behind the demo', '查看驱动演示的 JavaScript 代码'])}</summary>
+        <p>${tx(note)}</p>
+        <pre><code></code></pre>
+      </details>
+    </div>`);
+    host.querySelector('.gd-checks code').textContent = model.toString().replace(/^  /gm, '');
+  }
+
+  function sphereBox(radius) {
+    // One unit equals 100 steps on this demo's slider.
+    const center = [130, 140, 0];
+    const min = [-100, -100, -100];
+    const max = [100, 100, 100];
+    let distanceSquared = 0;
+    for (let i = 0; i < 3; i++) {
+      const nearest = Math.min(max[i],
+        Math.max(min[i], center[i]));
+      const delta = center[i] - nearest;
+      distanceSquared += delta * delta;
+    }
+    const radiusSquared = radius * radius;
+    const relation = Math.sign(
+      distanceSquared - radiusSquared
+    );
+    return {
+      distanceSquared: distanceSquared / 10000,
+      relation
+    };
+  }
+
   function physics(host, tx) {
     const label = tx(['Sphere radius', '球体半径']);
     const get = scene(
@@ -45,6 +94,9 @@
         ${[45, 50, 55].map((i) => button((i / 100).toFixed(2), i)).join('')}`,
     );
     const slider = get('input');
+    const describe = (relation) => relation === 0
+      ? tx(['Touching', '刚好相切'])
+      : relation > 0 ? tx(['Miss', '未接触']) : tx(['Overlapping', '相交']);
     function update() {
       const n = Math.round(slider.valueAsNumber * 100);
       const radius = (n / 100).toFixed(2);
@@ -55,14 +107,9 @@
       }
       get('strong').textContent = radius;
       slider.setAttribute('aria-valuetext', radius);
-      const result =
-        n === 50
-          ? tx(['Touching', '刚好相切'])
-          : n < 50
-            ? tx(['Miss', '未接触'])
-            : tx(['Overlapping', '相交']);
-      const sign = n === 50 ? '=' : n < 50 ? '>' : '<';
-      get('.gd-status').textContent = `${result}   ·   0.25 ${sign} ${radius}²`;
+      const { distanceSquared, relation } = sphereBox(n);
+      const sign = relation === 0 ? '=' : relation > 0 ? '>' : '<';
+      get('.gd-status').textContent = `${describe(relation)}   ·   ${distanceSquared} ${sign} ${radius}²`;
       for (const b of host.querySelectorAll('button')) {
         b.setAttribute('aria-pressed', Number(b.dataset.act) === n);
       }
@@ -75,6 +122,86 @@
       };
     }
     update();
+    const cases = [[45, 1], [50, 0], [55, -1]].map(([r, expected]) => {
+      const result = sphereBox(r);
+      return { input: (r / 100).toFixed(2), expected: describe(expected), observed: describe(result.relation),
+        ok: result.relation === expected && result.distanceSquared === 0.25 };
+    });
+    checks(get('.gd-example'), tx, sphereBox, ['Corner checks', '盒角验证'], cases,
+      ['The nearest point stays at (1, 1, 0). Only the sphere radius changes.',
+       '最近点固定在 (1, 1, 0)，只改变球体半径。'],
+      ['I recreated the geometry using integer hundredths so that the touching case is exact. For a radius of 0.50, call sphereBox(50).',
+       '我用 JavaScript 独立复现这组几何计算，以百分之一为单位做整数运算，避免相切时的舍入误差。半径为 0.50 时调用 sphereBox(50)。']);
+  }
+
+  // This function is also the source shown in the article.
+  function createDash() {
+    let current;
+    let impulses = 0;
+    let protectedNow = false;
+    let speed = 0;
+    const states = new Map([
+      ['Idle', {
+        enter() {},
+        exit() {}
+      }],
+      ['Dash', {
+        enter() {
+          impulses++;
+          protectedNow = true;
+          speed = 1;
+        },
+        exit() {
+          protectedNow = false;
+          speed = 0;
+        }
+      }]
+    ]);
+
+    function request(key) {
+      const next = states.get(key);
+      if (!next) return 'rejected';
+      if (current === next) return 'unchanged';
+      current?.exit();
+      current = next;
+      current.enter();
+      return 'changed';
+    }
+
+    request('Dash');
+    const read = () => ({
+      running: current === states.get('Dash'),
+      impulses, protectedNow, speed
+    });
+    return { request, read };
+  }
+
+  function dashChecks(host, tx) {
+    // Run the sequence on a separate instance so the visitor can experiment freely.
+    const test = createDash();
+    const cases = [
+      [tx(['Dash again', '再次冲刺']), 'Dash', 'unchanged', 1, true],
+      [tx(['Unknown key', '未注册状态']), 'Unknown', 'rejected', 1, true],
+      [tx(['Expire timer', '计时结束']), 'Idle', 'changed', 1, false],
+      [tx(['Start next dash', '下次冲刺']), 'Dash', 'changed', 2, true],
+    ];
+    const describe = (count, shield) =>
+      count + ' <span>·</span> ' + (shield ? tx(['Protected', '免伤']) : tx(['Vulnerable', '可受伤']));
+    const rows = cases.map(([input, key, expected, count, shield]) => {
+      const outcome = test.request(key);
+      const { running, impulses, protectedNow, speed } = test.read();
+      const ok = outcome === expected && impulses === count && protectedNow === shield
+        && running === shield && speed === Number(shield);
+      return { input, expected: describe(count, shield), observed: describe(impulses, protectedNow), ok };
+    });
+    checks(host, tx, createDash, ['Dash checks', '冲刺验证'], rows,
+      [
+        'A separate run tracks impulses and protection after each input. You trigger expiry manually and bypass controller cooldown.',
+        '独立实例按顺序验证每次输入后的累计冲量次数和免伤状态。演示手动触发计时结束，省略手柄输入冷却。',
+      ], [
+        'I recreated the transition logic in JavaScript. The C# version throws on an unknown key. This demo returns “rejected” and keeps the active state.',
+        '我用 JavaScript 独立复现了状态切换逻辑。原 C# 版本对未注册的键抛出异常，演示返回“rejected”并保留当前状态。',
+      ]);
   }
 
   function dash(host, tx) {
@@ -104,13 +231,13 @@
         button(tx(['Unknown key', '未注册状态']), 'unknown') +
         button(tx(['Expire timer', '计时结束']), 'expire'),
     );
-    let running = true,
-      count = 1;
+    const model = createDash();
     const action = get('[data-act="dash"]');
     const once = tx(['One impulse. Temporary protection is active.', '施加一次冲量，角色暂时免伤。']);
     function update(message) {
+      const { running, impulses: count, protectedNow } = model.read();
       get('.gd-actor').style.transform = `translate(${running ? 254 : 425}px, 81px)`;
-      get('.gd-trail').style.visibility = running ? 'visible' : 'hidden';
+      get('.gd-trail').style.visibility = protectedNow ? 'visible' : 'hidden';
       get('.gd-state').textContent = running ? active : idle;
       get('.gd-count').textContent = tx(['Impulses', '累计冲量次数']) + ' × ' + count;
       get('.gd-status').textContent = message;
@@ -118,25 +245,25 @@
       get('[data-act="expire"]').disabled = !running;
     }
     action.onclick = () => {
-      if (running)
+      if (model.request('Dash') === 'unchanged')
         return update(
           tx([
             'Already dashing. The timer continues without a second impulse.',
             '正在冲刺，保留计时进度，不重复施加冲量。',
           ]),
         );
-      count++;
-      running = true;
       update(once);
     };
-    get('[data-act="unknown"]').onclick = () =>
+    get('[data-act="unknown"]').onclick = () => {
+      model.request('Unknown');
       update(
-        running
+        model.read().running
           ? tx(['Rejected. The dash and protection remain active.', '请求被拒，冲刺与免伤仍在生效。'])
           : tx(['Rejected. Still idle.', '请求被拒，仍处于待机。']),
       );
+    };
     get('[data-act="expire"]').onclick = () => {
-      running = false;
+      model.request('Idle');
       update(
         tx([
           'Dash ended. Velocity is zero and the player can take damage.',
@@ -145,22 +272,47 @@
       );
     };
     update(once);
+    dashChecks(get('.gd-example'), tx);
+  }
+
+  function campFocus(hits, now) {
+    const total = { player: 0, enemy: 0 };
+    let until = 0;
+    function expire(time) {
+      if (time >= until) {
+        total.player = 0;
+        total.enemy = 0;
+      }
+    }
+    for (const [time, side, amount] of hits) {
+      if (time > now) break;
+      expire(time);
+      total[side] += amount;
+      until = time + 20;
+    }
+    expire(now);
+    let focus = null;
+    if (now < until) {
+      focus = total.enemy >= total.player
+        ? 'enemy' : 'player';
+    }
+    return { total, focus };
   }
 
   function camp(host, tx) {
     const player = tx(['Player', '玩家']),
       enemy = tx(['Enemy', '敌方']);
+    const hits = [[0, 'player', 12], [1, 'enemy', 8], [2, 'enemy', 7]];
+    const name = (side) => side === null ? tx(['Neutral', '中立']) : side === 'player' ? player : enemy;
     const steps = [
       [
         player + ' +12',
-        12,
         0,
         tx(['Player leads. The defenders focus on the player.', '玩家伤害领先，营地守卫优先对付玩家。']),
       ],
       [
         enemy + ' +8',
-        12,
-        8,
+        1,
         tx([
           'The enemy hit refreshes aggro. The player still leads.',
           '敌方攻击刷新仇恨时间，玩家伤害仍然领先。',
@@ -168,14 +320,12 @@
       ],
       [
         enemy + ' +7',
-        12,
-        15,
+        2,
         tx(['The enemy takes the lead. All defenders switch focus.', '敌方累计伤害反超，守卫统一转向敌方。']),
       ],
       [
-        tx(['Timeout', '脱战']),
-        0,
-        0,
+        tx(['20 s later', '20 秒后']),
+        22,
         tx(['Aggro expired. Damage, targets and paths cleared.', '仇恨到期，清空累计伤害、目标与移动路径。']),
       ],
     ];
@@ -214,21 +364,22 @@
       steps.map(([action], i) => button(`${i + 1}. ${action}`, i)).join(''),
     );
     function update(i) {
-      const [, a, b, message] = steps[i];
-      const color = a > b ? '#8ee6ce' : b > a ? '#ffad87' : '#bbc5c6';
-      const target = a > b ? 105 : 355;
+      const [, now, message] = steps[i];
+      const { total: { player: a, enemy: b }, focus } = campFocus(hits, now);
+      const color = focus === 'player' ? '#8ee6ce' : focus === 'enemy' ? '#ffad87' : '#bbc5c6';
+      const target = focus === 'player' ? 105 : 355;
       [a, b].forEach((n, j) => {
         get('.gd-total' + j).textContent = n;
         get('.gd-score' + j).setAttribute('width', n * 6);
       });
       get('.gd-routing').setAttribute(
         'd',
-        a === b ? '' : `M230 66L${target} 94 209 109M251 109L${target} 94`,
+        !focus ? '' : `M230 66L${target} 94 209 109M251 109L${target} 94`,
       );
       get('.gd-routing').setAttribute('stroke', color);
       host.querySelectorAll('.gd-defender').forEach((unit) => unit.setAttribute('fill', color));
       get('.gd-focus').textContent =
-        a === b ? tx(['Neutral', '中立']) : tx(['Focus → ', '优先阵营 → ']) + (a > b ? player : enemy);
+        (focus ? tx(['Focus → ', '优先阵营 → ']) : '') + name(focus);
       get('.gd-status').textContent = message;
       host.querySelectorAll('button').forEach((el, j) => el.setAttribute('aria-pressed', i === j));
     }
@@ -236,6 +387,22 @@
       el.onclick = () => update(i);
     });
     update(1);
+    const cases = [
+      ['12 / 8', hits, 1, 'player'],
+      ['12 / 12', [[0, 'player', 12], [1, 'enemy', 12]], 1, 'enemy'],
+      ['12 / 15', hits, 2, 'enemy'],
+      ['+19 s', hits, 21, 'enemy'],
+      ['+20 s', hits, 22, null],
+    ].map(([input, sequence, now, expected]) => {
+      const { focus, total } = campFocus(sequence, now);
+      const ok = focus === expected && (expected !== null || total.player + total.enemy === 0);
+      return { input, expected: name(expected), observed: name(focus), ok };
+    });
+    checks(get('.gd-example'), tx, campFocus, ['Aggro checks', '仇恨验证'], cases,
+      ['Damage is listed as player / enemy. Times are measured from the last hit in the 12 / 15 encounter.',
+       '伤害按玩家 / 敌方排列。计时从 12 / 15 这场交火的最后一击算起。'],
+      ['I recreated the targeting rule in JavaScript. Each hit is [time in seconds, faction, damage], in chronological order.',
+       '我用 JavaScript 独立复现了目标选择逻辑。每次命中按 [时间（秒）, 阵营, 伤害] 记录，按时间顺序传入。']);
   }
 
   function cards(host, tx) {

@@ -23,6 +23,90 @@
 .gd-example .gd-actor {
   transition: transform 0.33s ease-out;
 }
+.gd-checks {
+  padding: 16px clamp(12px, 4cqi, 30px) 4px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.gd-checks table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font: inherit;
+}
+.gd-checks caption {
+  text-align: left;
+  font: 600 17px/1.4 var(--title);
+  margin-bottom: 6px;
+}
+.gd-checks caption span {
+  float: right;
+  color: var(--lime);
+  font: 500 13px/1.8 var(--mono);
+}
+.gd-checks :is(th, td) {
+  text-align: left;
+  padding: 7px 5px 7px 0;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+.gd-checks thead,
+.gd-checks p {
+  color: #b4c7c6;
+  font-size: 13px;
+}
+.gd-checks td:last-child {
+  color: #99eacf;
+  padding-right: 0;
+}
+.gd-checks [data-pass='false'] td:last-child {
+  color: #ffad87;
+}
+.gd-checks p {
+  margin-top: 11px;
+  line-height: 1.55;
+}
+.gd-checks summary {
+  color: var(--lime);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 12px 0;
+}
+.gd-checks summary:focus-visible {
+  outline: 2px solid white;
+}
+.gd-checks details p {
+  margin-top: 0;
+}
+.gd-checks pre {
+  white-space: pre-wrap;
+  background: #0c1416;
+  border-radius: 6px;
+  padding: 12px;
+  color: #dcf4ed;
+}
+.gd-checks code {
+  font: 400 13px/1.6 var(--mono);
+}
+@container (max-width: 405px) {
+  .gd-checks {
+    font-size: 13px;
+  }
+  .gd-checks pre {
+    padding: 8px;
+  }
+  .gd-checks code {
+    font-size: 12px;
+  }
+}
+@container (max-width: 340px) {
+  .gd-checks td span {
+    display: block;
+    font-size: 0;
+  }
+}
 .gd-example .gd-status {
   margin: 0;
   padding: 15px 14px 12px;
